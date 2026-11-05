@@ -47,7 +47,7 @@ shop:
     backToShop: Back to the shop
     related: You may also like
     shippingDigital: Digital PDF pattern. No shipping. After payment I email the file, worldwide.
-    shippingPhysical: After production: shipping 3–7 business days within the Netherlands.
+    shippingPhysical: "After production: shipping 3–7 business days within the Netherlands."
     personalization: After you order, I confirm the name, fabric and details with you.
     fromPrice: from {price}
     photos: Photos
@@ -75,7 +75,7 @@ shop:
     eyebrow: Shop
     summary: Summary
     subtotal: Subtotal
-    shippingNote: Shipping is calculated at checkout. After production: 3–7 business days within the Netherlands.
+    shippingNote: "Shipping is calculated at checkout. After production: 3–7 business days within the Netherlands."
     digitalOnlyNote: Digital patterns are emailed, with no shipping charge.
     continue: Continue shopping
     viewFull: Cart
