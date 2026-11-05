@@ -1,4 +1,20 @@
 items:
+  - id: project-1793868772241
+    category: fashion
+    aspect: square
+    featured: false
+    image: /images/uploads/pages/img-20260912-114555707-hdr-1792671352740-1792671359508.jpg
+    title:
+      nl: Patches en haar strikjes
+      en: Patches and bows
+  - id: project-1793868750925
+    category: gifts
+    aspect: square
+    featured: false
+    image: /images/uploads/shop/26-1793866371639.jpg
+    title:
+      nl: Dino Sleutelhanger
+      en: Dino Keychain
   - id: live-suit-design
     category: events
     aspect: wide
