@@ -268,8 +268,8 @@ export default async (req: Request) => {
               type: "fixed_amount",
               display_name:
                 locale === "nl"
-                  ? "Verzending binnen Nederland"
-                  : "Shipping within the Netherlands",
+                  ? "Verzending na maaktijd"
+                  : "Shipping after production",
               fixed_amount: { amount: shippingCents, currency: "eur" },
               delivery_estimate: {
                 minimum: { unit: "business_day", value: 3 },
