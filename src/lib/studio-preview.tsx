@@ -3,6 +3,7 @@ import type { Locale } from "@/i18n/context";
 import type { PortfolioItem } from "@/lib/portfolio";
 import { normalizeSaleSettings, setSaleSettingsOverride, type SaleSettings } from "@/lib/sale-pricing";
 import type { PageImages } from "@/lib/page-images";
+import type { ShopCategory } from "@/lib/shop-categories";
 import type { ShopCatalogProduct } from "@/lib/shop";
 
 export interface StudioPreviewValue {
@@ -13,6 +14,7 @@ export interface StudioPreviewValue {
   setPreviewLocale: (locale: Locale) => void;
   portfolioItems?: PortfolioItem[];
   shopProducts?: ShopCatalogProduct[];
+  shopCategories?: ShopCategory[];
   pageImages?: PageImages;
   vacation?: { enabled: boolean; pausePhysical: boolean };
   sale?: SaleSettings;

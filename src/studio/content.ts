@@ -2,11 +2,15 @@ import yaml from "js-yaml";
 import type { Locale } from "@/i18n/context";
 import type { PortfolioItem } from "@/lib/portfolio";
 import type { ShopCatalogProduct } from "@/lib/shop";
+import { normalizeShopCategories, type ShopCategory } from "@/lib/shop-categories";
+import shopCategoriesStored from "@/data/shop-categories.json";
 import { deepMerge } from "@/lib/utils";
 import catalog from "@/data/shop-catalog.json";
 import saleSettings from "@/data/sale.json";
 import vacationSettings from "@/data/vacation.json";
 import type { SaleSettings } from "@/lib/sale";
+import { normalizeShopDiscountCodes, type ShopDiscountCode } from "@/lib/discount-codes";
+import discountCodesStored from "@/data/discount-codes.json";
 import type { VacationSettings } from "@/lib/vacation";
 import { normalizePageImages, PAGE_IMAGES, type PageImages } from "@/lib/page-images";
 
@@ -28,9 +32,11 @@ export interface StudioDraft {
   files: Record<Locale, FileBundle>;
   portfolioItems: PortfolioItem[];
   shopProducts: ShopCatalogProduct[];
+  shopCategories: ShopCategory[];
   pageImages: PageImages;
   vacation: VacationSettings;
   sale: SaleSettings;
+  discountCodes: ShopDiscountCode[];
 }
 
 export type FieldType = "text" | "multiline" | "stringList" | "group";
@@ -308,6 +314,7 @@ export function loadStudioDraft(): StudioDraft {
     files,
     portfolioItems: clone(portfolioParsed?.items ?? []),
     shopProducts: clone(catalog.products as ShopCatalogProduct[]),
+    shopCategories: clone(normalizeShopCategories(shopCategoriesStored)),
     pageImages: clone(normalizePageImages(PAGE_IMAGES)),
     vacation: {
       enabled: Boolean(vacationSettings.enabled),
@@ -321,6 +328,7 @@ export function loadStudioDraft(): StudioDraft {
       showShopBanner: saleSettings.showShopBanner !== false,
       showBadges: saleSettings.showBadges !== false,
     },
+    discountCodes: clone(normalizeShopDiscountCodes(discountCodesStored)),
   };
 }
 
@@ -433,6 +441,8 @@ export function collectFields(
       });
       continue;
     }
+
+    if (nextPath === "shop.sections") continue;
 
     if (isPlainObject(nlValue) || isPlainObject(enValue)) {
       fields.push({

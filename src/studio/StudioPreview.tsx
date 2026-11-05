@@ -1,9 +1,11 @@
 import { LocaleProvider, type Locale } from "@/i18n/context";
+import { CartProvider } from "@/lib/cart";
 import { RootLayout } from "@/layouts/RootLayout";
 import { StudioPreviewProvider } from "@/lib/studio-preview";
 import type { PortfolioItem } from "@/lib/portfolio";
 import type { SaleSettings } from "@/lib/sale";
 import type { PageImages } from "@/lib/page-images";
+import type { ShopCategory } from "@/lib/shop-categories";
 import type { ShopCatalogProduct } from "@/lib/shop";
 import type { VacationSettings } from "@/lib/vacation";
 import HomePage from "@/pages/HomePage";
@@ -42,6 +44,7 @@ export function StudioPreview({
   messages,
   portfolioItems,
   shopProducts,
+  shopCategories,
   pageImages,
   vacation,
   sale,
@@ -53,6 +56,7 @@ export function StudioPreview({
   messages: Record<string, unknown>;
   portfolioItems: PortfolioItem[];
   shopProducts: ShopCatalogProduct[];
+  shopCategories: ShopCategory[];
   pageImages: PageImages;
   vacation: VacationSettings;
   sale: SaleSettings;
@@ -62,24 +66,27 @@ export function StudioPreview({
   return (
     <div className="h-full overflow-auto bg-brand-offwhite" style={{ transform: "translateZ(0)" }}>
       <LocaleProvider locale={locale} messages={messages}>
-        <StudioPreviewProvider
-          value={{
-            disableSeo: true,
-            previewLocale: locale,
-            previewPath: path,
-            setPreviewPath: onPreviewPath,
-            setPreviewLocale: onPreviewLocale,
-            portfolioItems,
-            shopProducts,
-            pageImages,
-            vacation,
-            sale,
-          }}
-        >
-          <RootLayout>
-            <PreviewPage path={path} />
-          </RootLayout>
-        </StudioPreviewProvider>
+        <CartProvider>
+          <StudioPreviewProvider
+            value={{
+              disableSeo: true,
+              previewLocale: locale,
+              previewPath: path,
+              setPreviewPath: onPreviewPath,
+              setPreviewLocale: onPreviewLocale,
+              portfolioItems,
+              shopProducts,
+              shopCategories,
+              pageImages,
+              vacation,
+              sale,
+            }}
+          >
+            <RootLayout>
+              <PreviewPage path={path} />
+            </RootLayout>
+          </StudioPreviewProvider>
+        </CartProvider>
       </LocaleProvider>
     </div>
   );

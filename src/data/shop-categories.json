@@ -1,0 +1,186 @@
+{
+  "categories": [
+    {
+      "id": "babyGifts",
+      "kind": "products",
+      "productType": "physical",
+      "overview": "featured",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Baby & cadeaus",
+        "en": "Baby & gifts"
+      },
+      "title": {
+        "nl": "Gepersonaliseerde babycadeaus",
+        "en": "Personalised baby gifts"
+      },
+      "description": {
+        "nl": "Naamslingers, stoffen ballonnen en bijzondere cadeaus voor baby's en feestmomenten.",
+        "en": "Name banners, fabric balloons and special gifts for babies and celebrations."
+      }
+    },
+    {
+      "id": "digitalPatterns",
+      "kind": "digitalGroup",
+      "overview": "featured",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Digitale patronen",
+        "en": "Digital patterns"
+      },
+      "title": {
+        "nl": "Digitale PDF-patronen",
+        "en": "Digital PDF patterns"
+      },
+      "description": {
+        "nl": "Borduur- en naaitpatronen als PDF. Geen verzending: na betaling stuur ik het bestand naar je e-mail, wereldwijd.",
+        "en": "Embroidery and sewing patterns as PDFs. No shipping: after payment I email the file, worldwide."
+      }
+    },
+    {
+      "id": "embroideryPatterns",
+      "kind": "products",
+      "productType": "digital",
+      "groupId": "digitalPatterns",
+      "overview": "none",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Borduurpatronen",
+        "en": "Embroidery patterns"
+      },
+      "title": {
+        "nl": "Borduurpatronen",
+        "en": "Embroidery patterns"
+      },
+      "description": {
+        "nl": "Machineborduurbestanden en patronen om zelf te borduren. Direct als PDF.",
+        "en": "Machine embroidery files and patterns to stitch yourself, delivered as a PDF."
+      },
+      "emptyNote": {
+        "nl": "De eerste borduurpatronen komen hier. Voeg ze toe in de studio, of stuur een bericht als je al iets zoekt.",
+        "en": "The first embroidery patterns will appear here. Add them in the studio, or send a message if you already have something in mind."
+      }
+    },
+    {
+      "id": "sewingPatterns",
+      "kind": "products",
+      "productType": "digital",
+      "groupId": "digitalPatterns",
+      "overview": "none",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Naaitpatronen",
+        "en": "Sewing patterns"
+      },
+      "title": {
+        "nl": "Naaitpatronen",
+        "en": "Sewing patterns"
+      },
+      "description": {
+        "nl": "PDF-naaitpatronen met stapsgewijze uitleg, voor beginners en gevorderden.",
+        "en": "PDF sewing patterns with step-by-step instructions, for beginners and experienced sewists."
+      },
+      "emptyNote": {
+        "nl": "Nog geen naaitpatroon in deze categorie.",
+        "en": "No sewing patterns in this category yet."
+      }
+    },
+    {
+      "id": "keychains",
+      "kind": "products",
+      "productType": "physical",
+      "overview": "standard",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Keychains",
+        "en": "Keychains"
+      },
+      "title": {
+        "nl": "Kleine gepersonaliseerde cadeaus",
+        "en": "Small personalised gifts"
+      },
+      "description": {
+        "nl": "Geborduurde keychains en charmante details voor juffen, vrienden en bedankjes.",
+        "en": "Embroidered keychains and charming details for teachers, friends and little thank-yous."
+      }
+    },
+    {
+      "id": "pouches",
+      "kind": "products",
+      "productType": "physical",
+      "overview": "standard",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Pouches & tassen",
+        "en": "Pouches & bags"
+      },
+      "title": {
+        "nl": "Toilettasjes & tassen",
+        "en": "Toiletry bags & pouches"
+      },
+      "description": {
+        "nl": "Gewatteerde toilettasjes, trekkoordtassen en zachte tasjes voor make-up, cadeaus en onderweg.",
+        "en": "Quilted toiletry bags, drawstring bags and soft pouches for makeup, gifts and travel."
+      }
+    },
+    {
+      "id": "patches",
+      "kind": "products",
+      "productType": "physical",
+      "overview": "standard",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Patches",
+        "en": "Patches"
+      },
+      "title": {
+        "nl": "Geborduurde patches",
+        "en": "Embroidered patches"
+      },
+      "description": {
+        "nl": "Patches voor jassen, tassen en accessoires. De eerste designs komen binnenkort online.",
+        "en": "Patches for jackets, bags and accessories. First designs coming soon."
+      },
+      "emptyNote": {
+        "nl": "Eerste patch komt binnenkort online. Stuur gerust een bericht als je al iets in gedachten hebt.",
+        "en": "First patch design coming soon. Send a message if you already have something in mind."
+      }
+    },
+    {
+      "id": "nieuwe-categorie",
+      "kind": "products",
+      "productType": "physical",
+      "overview": "standard",
+      "eyebrow": {
+        "nl": "Oorbellen",
+        "en": "Earrings"
+      },
+      "title": {
+        "nl": "Oorbellen",
+        "en": "Earrings"
+      },
+      "description": {
+        "nl": "Lichte, handgeborduurde oorbellen uit de studio. Elk paar is freestanding lace: alleen draad, zonder stof erachter.",
+        "en": "Lightweight handmade earrings from the studio. Each pair is freestanding lace: thread only, with no fabric backing.\n"
+      }
+    },
+    {
+      "id": "madeToOrder",
+      "kind": "madeToOrder",
+      "overview": "wide",
+      "locked": true,
+      "eyebrow": {
+        "nl": "Op bestelling",
+        "en": "Made to order"
+      },
+      "title": {
+        "nl": "Op aanvraag",
+        "en": "Made on request"
+      },
+      "description": {
+        "nl": "Niet alles staat als vast product in de shop. Voor digitale borduurdesigns, naaiwerk, cadeaus en accessoires op maat stuur je je idee via het contactformulier.",
+        "en": "Not everything is listed as a fixed product. For custom embroidery files, sewing, gifts and accessories, send your idea through the contact form."
+      }
+    }
+  ]
+}

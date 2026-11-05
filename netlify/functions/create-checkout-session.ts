@@ -14,6 +14,10 @@ import {
   validateSelections,
   type ProductSelections,
 } from "../../src/lib/product-options";
+import {
+  applyPercentOffCents,
+  findActiveDiscountCode,
+} from "../../src/lib/discount-codes";
 
 const SITE_URL = "https://www.rawatelier.nl";
 
@@ -67,6 +71,7 @@ export default async (req: Request) => {
       selections?: ProductSelections;
     }[];
     locale?: string;
+    discountCode?: string;
   };
 
   try {
@@ -76,6 +81,19 @@ export default async (req: Request) => {
   }
 
   const locale = payload.locale === "en" ? "en" : "nl";
+  const requestedDiscount = typeof payload.discountCode === "string" ? payload.discountCode : "";
+  const discount = requestedDiscount ? findActiveDiscountCode(requestedDiscount) : null;
+  if (requestedDiscount && !discount) {
+    return json(
+      {
+        error:
+          locale === "nl"
+            ? "Deze kortingscode is ongeldig of verlopen."
+            : "This discount code is invalid or expired.",
+      },
+      400,
+    );
+  }
   const requested = payload.items ?? [];
   if (requested.length === 0) {
     return json({ error: "Cart is empty" }, 400);
@@ -169,7 +187,10 @@ export default async (req: Request) => {
     const image = product.image.startsWith("http")
       ? product.image
       : `${origin}${product.image}`;
-    const unitAmount = getProductUnitPriceCents(product, selections);
+    const unitAmount = applyPercentOffCents(
+      getProductUnitPriceCents(product, selections),
+      discount?.percentOff ?? 0,
+    );
     const selectionLines = formatSelectionLines(product, selections, locale);
     const selectionText = selectionLines.join(" · ");
     const description = [product.description[locale] || product.description.nl, selectionText]
@@ -218,6 +239,8 @@ export default async (req: Request) => {
       locale,
       productIds: productIds.join(","),
       orderNotes: orderNotes.join(" | ").slice(0, 490),
+      discountCode: discount?.code ?? "",
+      discountPercent: discount ? String(discount.percentOff) : "",
     },
     custom_fields: needsLegacyPersonalization
       ? [

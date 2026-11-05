@@ -90,6 +90,12 @@ shop:
     decrease: Decrease
     remove: Remove
     clear: Empty cart
+    discountCode: Discount code
+    discountPlaceholder: Code
+    discountApply: Apply
+    discountRemove: Remove
+    discountInvalid: This code is invalid or expired.
+    discount: Discount
   result:
     confirmationEyebrow: Order confirmed
     successTitle: Thank you for your order

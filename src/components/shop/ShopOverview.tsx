@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
-import { useTranslations } from "@/i18n/context";
+import { useLocale, useTranslations } from "@/i18n/context";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 import {
@@ -8,38 +8,34 @@ import {
   type ShopCatalogProduct,
   type ShopPrimaryTabId,
 } from "@/lib/shop";
+import {
+  categoryLabel,
+  useShopCategories,
+  type ShopCategory,
+} from "@/lib/shop-categories";
 import { cn } from "@/lib/utils";
 import { usePageImages } from "@/lib/page-images";
 
-const FEATURED: ShopPrimaryTabId[] = ["babyGifts", "digitalPatterns"];
-const SECONDARY: ShopPrimaryTabId[] = ["keychains", "pouches", "patches"];
-
-function titleFor(tabId: ShopPrimaryTabId, tShop: (key: string) => string) {
-  if (tabId === "digitalPatterns") return tShop("digitalPatterns.title");
-  if (tabId === "madeToOrder") return tShop("madeToOrder.title");
-  return tShop(`sections.${tabId}.title`);
-}
-
 function OverlayTile({
-  tabId,
+  category,
   products,
   onOpen,
-  size,
 }: {
-  tabId: ShopPrimaryTabId;
+  category: ShopCategory;
   products: ShopCatalogProduct[];
   onOpen: (tab: ShopPrimaryTabId) => void;
-  size: "featured" | "standard" | "wide";
 }) {
   const t = useTranslations("shopPage");
-  const tShop = useTranslations("shop");
+  const locale = useLocale();
+  const categories = useShopCategories();
   const pageImages = usePageImages();
-  const cover = getPrimaryTabCoverImages(tabId, products, pageImages)[0];
+  const size = category.overview === "none" ? "standard" : category.overview;
+  const cover = getPrimaryTabCoverImages(category.id, products, pageImages, categories)[0];
 
   return (
     <button
       type="button"
-      onClick={() => onOpen(tabId)}
+      onClick={() => onOpen(category.id)}
       className={cn(
         "group relative isolate overflow-hidden rounded-2xl text-left shadow-sm ring-1 ring-brand-pink-light/70 transition-all duration-500 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-brand-pink/10",
         size === "wide" && "md:col-span-2 lg:col-span-3",
@@ -72,7 +68,7 @@ function OverlayTile({
               size === "standard" ? "text-base sm:text-xl" : "text-lg sm:text-xl md:text-2xl",
             )}
           >
-            {titleFor(tabId, tShop)}
+            {categoryLabel(category, locale)}
           </h3>
           <span className="mt-1 hidden items-center gap-1 font-body text-sm font-semibold text-white sm:mt-2 sm:inline-flex">
             {t("home.cta")}
@@ -146,50 +142,49 @@ export function ShopOverview({
   banner?: ReactNode;
 }) {
   const t = useTranslations("shopPage");
+  const categories = useShopCategories().filter((category) => category.overview !== "none");
+  const featured = categories.filter((category) => category.overview === "featured");
+  const standard = categories.filter((category) => category.overview === "standard");
+  const wide = categories.filter((category) => category.overview === "wide");
 
   return (
     <div>
       {banner ? <div className="mb-8">{banner}</div> : null}
 
       <div id="shop-categories">
-        <h2 className="mb-4 font-heading text-2xl text-brand-black md:mb-5 md:text-4xl">
-          {t("home.spotlight")}
-        </h2>
-        <div className="grid gap-5 md:grid-cols-2">
-          {FEATURED.map((tabId) => (
-            <OverlayTile
-              key={tabId}
-              tabId={tabId}
-              products={products}
-              onOpen={onOpen}
-              size="featured"
-            />
-          ))}
-        </div>
+        {featured.length ? (
+          <>
+            <h2 className="mb-4 font-heading text-2xl text-brand-black md:mb-5 md:text-4xl">
+              {t("home.spotlight")}
+            </h2>
+            <div className="grid gap-5 md:grid-cols-2">
+              {featured.map((category) => (
+                <OverlayTile key={category.id} category={category} products={products} onOpen={onOpen} />
+              ))}
+            </div>
+          </>
+        ) : null}
 
-        <h2 className="mb-4 mt-10 font-heading text-2xl text-brand-black md:mb-5 md:mt-12 md:text-4xl">
-          {t("home.more")}
-        </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
-          {SECONDARY.map((tabId) => (
-            <OverlayTile
-              key={tabId}
-              tabId={tabId}
-              products={products}
-              onOpen={onOpen}
-              size="standard"
-            />
-          ))}
-        </div>
+        {standard.length ? (
+          <>
+            <h2 className="mb-4 mt-10 font-heading text-2xl text-brand-black md:mb-5 md:mt-12 md:text-4xl">
+              {t("home.more")}
+            </h2>
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
+              {standard.map((category) => (
+                <OverlayTile key={category.id} category={category} products={products} onOpen={onOpen} />
+              ))}
+            </div>
+          </>
+        ) : null}
 
-        <div className="mt-5 grid">
-          <OverlayTile
-            tabId="madeToOrder"
-            products={products}
-            onOpen={onOpen}
-            size="wide"
-          />
-        </div>
+        {wide.length ? (
+          <div className={cn("grid", standard.length || featured.length ? "mt-5" : undefined)}>
+            {wide.map((category) => (
+              <OverlayTile key={category.id} category={category} products={products} onOpen={onOpen} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   );

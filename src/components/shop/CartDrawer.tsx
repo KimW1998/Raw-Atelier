@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "@/i18n/context";
 import { Button } from "@/components/ui/Button";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 import { SalePrice } from "@/components/shop/SalePrice";
+import { DiscountCodeField } from "@/components/shop/DiscountCodeField";
 import { getCartProducts, useCart } from "@/lib/cart";
 import { useCheckout } from "@/lib/checkout";
 import {
@@ -165,6 +166,7 @@ export function CartDrawer() {
             </div>
 
             <div className="border-t border-brand-pink-light px-5 py-5">
+              {lines.length > 0 ? <DiscountCodeField className="mb-4" /> : null}
               {checkoutBlocked && (
                 <p className="mb-3 font-body text-sm text-brand-rose">{t("physicalPausedNote")}</p>
               )}

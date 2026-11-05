@@ -1,6 +1,15 @@
 import catalog from "@/data/shop-catalog.json";
 import { PAGE_IMAGES, type PageImages } from "@/lib/page-images";
 import { useStudioPreview } from "@/lib/studio-preview";
+import {
+  digitalPatternSectionIds,
+  getShopCategories,
+  isDigitalPatternSection as categoryIsDigital,
+  isProductSectionId,
+  isShopTabId as categoryIsShopTab,
+  resolveShopTab as resolveCategoryTab,
+  type ShopCategory,
+} from "@/lib/shop-categories";
 import { overlayLiveStock, useLiveStockMap } from "@/lib/live-stock";
 import type { Locale } from "@/i18n/context";
 import {
@@ -58,43 +67,23 @@ export {
   variantStockKey,
 } from "@/lib/product-options";
 
-export const SHOP_SECTION_ORDER = [
-  "babyGifts",
-  "keychains",
-  "patches",
-  "pouches",
-  "embroideryPatterns",
-  "sewingPatterns",
-] as const;
+export type ShopSectionId = string;
+export type DigitalPatternSectionId = string;
+export type ShopTabId = string;
+export type ShopPrimaryTabId = string;
 
-export type ShopSectionId = (typeof SHOP_SECTION_ORDER)[number];
+export function getShopSectionOrder(): ShopSectionId[] {
+  return getShopCategories()
+    .filter((category) => category.kind === "products")
+    .map((category) => category.id);
+}
 
-export const DIGITAL_PATTERN_SECTIONS = ["embroideryPatterns", "sewingPatterns"] as const;
-
-export type DigitalPatternSectionId = (typeof DIGITAL_PATTERN_SECTIONS)[number];
-
-export const SHOP_TAB_ORDER = [
-  "babyGifts",
-  "keychains",
-  "patches",
-  "pouches",
-  "embroideryPatterns",
-  "sewingPatterns",
-  "madeToOrder",
-] as const;
-
-export type ShopTabId = (typeof SHOP_TAB_ORDER)[number];
-
-export const SHOP_PRIMARY_TABS = [
-  "babyGifts",
-  "keychains",
-  "patches",
-  "pouches",
-  "digitalPatterns",
-  "madeToOrder",
-] as const;
-
-export type ShopPrimaryTabId = (typeof SHOP_PRIMARY_TABS)[number];
+export const SHOP_SECTION_ORDER = getShopSectionOrder();
+export const DIGITAL_PATTERN_SECTIONS = digitalPatternSectionIds();
+export const SHOP_TAB_ORDER = [...SHOP_SECTION_ORDER, "madeToOrder"];
+export const SHOP_PRIMARY_TABS = getShopCategories()
+  .filter((category) => category.overview !== "none")
+  .map((category) => category.id);
 
 export const SHOP_TAB_PARAM = "tab";
 
@@ -130,15 +119,18 @@ export const MADE_TO_ORDER_IDS = [
 
 export type MadeToOrderId = (typeof MADE_TO_ORDER_IDS)[number];
 
-export function isShopTabId(value: string | null | undefined): value is ShopTabId {
-  return SHOP_TAB_ORDER.includes(value as ShopTabId);
+export function isShopTabId(
+  value: string | null | undefined,
+  categories: ShopCategory[] = getShopCategories(),
+): value is ShopTabId {
+  return categoryIsShopTab(value, categories);
 }
 
-export function resolveShopTab(value: string | null | undefined): ShopTabId | null {
-  if (!value) return null;
-  if (value === "digitalPatterns") return "embroideryPatterns";
-  if (isShopTabId(value)) return value;
-  return null;
+export function resolveShopTab(
+  value: string | null | undefined,
+  categories: ShopCategory[] = getShopCategories(),
+): ShopTabId | null {
+  return resolveCategoryTab(value, categories);
 }
 
 export function getShopTabHref(tab: ShopTabId | "digitalPatterns"): string {
@@ -151,18 +143,21 @@ export function getPrimaryTabCoverImages(
   tab: ShopPrimaryTabId,
   products: ShopCatalogProduct[],
   pageImages: PageImages = PAGE_IMAGES,
+  categories: ShopCategory[] = getShopCategories(),
 ): string[] {
-  const dedicated = pageImages.shopOverview[tab];
+  const dedicated = pageImages.shopOverview?.[tab];
   if (dedicated) return [dedicated];
-  if (tab === "digitalPatterns") {
-    const embroidery = products.find((product) => product.section === "embroideryPatterns");
-    const sewing = products.find((product) => product.section === "sewingPatterns");
-    return [embroidery?.image, sewing?.image].filter((src): src is string => Boolean(src));
+  const category = categories.find((item) => item.id === tab);
+  if (category?.kind === "digitalGroup") {
+    const ids = digitalPatternSectionIds(categories);
+    return ids
+      .map((id) => products.find((product) => product.section === id)?.image)
+      .filter((src): src is string => Boolean(src));
   }
-  if (tab === "madeToOrder") {
+  if (category?.kind === "madeToOrder") {
     return [pageImages.services.digitizing].filter(Boolean);
   }
-  return productsForTab(products, tab)
+  return productsForTab(products, tab, categories)
     .slice(0, 3)
     .map((product) => product.image)
     .filter(Boolean);
@@ -170,8 +165,9 @@ export function getPrimaryTabCoverImages(
 
 export function isDigitalPatternSection(
   section: string | undefined,
+  categories: ShopCategory[] = getShopCategories(),
 ): section is DigitalPatternSectionId {
-  return DIGITAL_PATTERN_SECTIONS.includes(section as DigitalPatternSectionId);
+  return categoryIsDigital(section, categories);
 }
 
 export function availableStock(product: ShopCatalogProduct): number | null {
@@ -243,21 +239,25 @@ export function maxOrderQuantity(
   return Math.max(0, stock - alreadyInCart);
 }
 
-export function isShopSectionId(value: string | undefined): value is ShopSectionId {
-  return SHOP_SECTION_ORDER.includes(value as ShopSectionId);
+export function isShopSectionId(
+  value: string | undefined,
+  categories: ShopCategory[] = getShopCategories(),
+): value is ShopSectionId {
+  return isProductSectionId(value, categories);
 }
 
 export function productsForTab(
   products: ShopCatalogProduct[],
   tab: ShopTabId,
+  categories: ShopCategory[] = getShopCategories(),
 ): ShopCatalogProduct[] {
   if (tab === "madeToOrder") return [];
-  if (!isShopSectionId(tab)) return [];
+  if (!isShopSectionId(tab, categories)) return [];
   return products.filter((product) => product.section === tab);
 }
 
 export function getDefaultShopTab(): ShopTabId {
-  return SHOP_TAB_ORDER[0];
+  return getShopSectionOrder()[0] ?? "babyGifts";
 }
 
 export function getShopProducts(): ShopCatalogProduct[] {

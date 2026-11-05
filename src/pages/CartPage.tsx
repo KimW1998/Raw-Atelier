@@ -1,6 +1,8 @@
 import { SEO } from "@/components/SEO";
 import { FadeIn } from "@/components/animations/FadeIn";
 import { CartLines } from "@/components/shop/CartLines";
+import { DiscountCodeField, useAppliedDiscountCode } from "@/components/shop/DiscountCodeField";
+import { discountAmountCents } from "@/lib/discount-codes";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { PatternBackground } from "@/components/ui/PatternBackground";
@@ -21,8 +23,11 @@ export default function CartPage() {
   const t = useTranslations("shop");
   const { items, clear } = useCart();
   const { checkout, status, error } = useCheckout();
+  const { discount } = useAppliedDiscountCode();
   const lines = getCartProducts(items);
   const subtotal = cartSubtotalCents(lines);
+  const discountCents = discount ? discountAmountCents(subtotal, discount.percentOff) : 0;
+  const total = subtotal - discountCents;
   const hasPhysical = cartHasPhysical(lines);
   const { pausePhysical } = useVacation();
   const checkoutBlocked = pausePhysical && hasPhysical;
@@ -76,12 +81,31 @@ export default function CartPage() {
                   <h2 className="font-heading text-2xl text-brand-black">
                     {t("cart.summary")}
                   </h2>
+                  <DiscountCodeField className="mt-6" />
                   <div className="mt-6 flex items-center justify-between font-body text-base">
                     <span className="text-brand-black/70">{t("cart.subtotal")}</span>
                     <span className="font-semibold text-brand-black">
                       {formatEuro(subtotal, locale)}
                     </span>
                   </div>
+                  {discount && discountCents > 0 ? (
+                    <div className="mt-3 flex items-center justify-between font-body text-sm">
+                      <span className="text-brand-black/70">
+                        {t("cart.discount")} ({discount.code})
+                      </span>
+                      <span className="font-semibold text-brand-rose">
+                        −{formatEuro(discountCents, locale)}
+                      </span>
+                    </div>
+                  ) : null}
+                  {discount && discountCents > 0 ? (
+                    <div className="mt-3 flex items-center justify-between font-body text-base">
+                      <span className="text-brand-black/70">{t("result.total")}</span>
+                      <span className="font-semibold text-brand-black">
+                        {formatEuro(total, locale)}
+                      </span>
+                    </div>
+                  ) : null}
                   <p className="mt-4 font-body text-sm leading-relaxed text-brand-black/60">
                     {checkoutBlocked
                       ? t("physicalPausedNote")

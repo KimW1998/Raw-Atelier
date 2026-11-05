@@ -1,6 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useSearchParams } from "react-router-dom";
 import { useLocale, useTranslations } from "@/i18n/context";
+import {
+  categoryEyebrow,
+  digitalPatternSectionIds,
+  firstDigitalSectionId,
+  isPrimaryTabActive,
+  primaryToShopTab,
+  resolveShopTab,
+  useShopCategories,
+  type ShopCategory,
+} from "@/lib/shop-categories";
 import { Container } from "@/components/ui/Container";
 import { PatternBackground } from "@/components/ui/PatternBackground";
 import { Button } from "@/components/ui/Button";
@@ -13,12 +23,9 @@ import { useCart } from "@/lib/cart";
 import { useSale } from "@/lib/sale";
 import { useVacation } from "@/lib/vacation";
 import {
-  DIGITAL_PATTERN_SECTIONS,
   MADE_TO_ORDER_IDS,
-  SHOP_PRIMARY_TABS,
   SHOP_TAB_PARAM,
   getProductBadge,
-  getProductDescription,
   getProductHref,
   getProductName,
   isDigitalPatternSection,
@@ -27,12 +34,10 @@ import {
   maxOrderQuantity,
   productHasOptions,
   productsForTab,
-  resolveShopTab,
   useShopProducts,
   type DigitalPatternSectionId,
   type MadeToOrderId,
   type ShopCatalogProduct,
-  type ShopPrimaryTabId,
   type ShopTabId,
 } from "@/lib/shop";
 
@@ -88,9 +93,6 @@ function ProductCard({ product }: { product: ShopCatalogProduct }) {
           <ListedSalePrice product={product} />
           <SaleBadge product={product} />
         </div>
-        <p className="mt-2 hidden flex-1 font-body text-sm leading-relaxed text-brand-black/60 sm:mt-3 sm:line-clamp-3 sm:block">
-          {getProductDescription(product, locale)}
-        </p>
         <div className="mt-auto pt-3">
         {soldOut ? (
           <Button variant="outline" className="w-full" disabled>
@@ -141,62 +143,31 @@ function MadeToOrderCard({ id }: { id: MadeToOrderId }) {
   );
 }
 
-function getPrimaryTabLabel(tabId: ShopPrimaryTabId, tShop: ReturnType<typeof useTranslations>) {
-  if (tabId === "madeToOrder") {
-    return tShop("madeToOrder.eyebrow");
-  }
-  if (tabId === "digitalPatterns") {
-    return tShop("digitalPatterns.eyebrow");
-  }
-  return tShop(`sections.${tabId}.eyebrow`);
-}
-
-function getTabDescription(tabId: ShopTabId, tShop: ReturnType<typeof useTranslations>) {
-  if (tabId === "madeToOrder") {
-    return tShop("madeToOrder.description");
-  }
-  if (tabId === "embroideryPatterns") {
-    return tShop("digitalPatterns.embroideryDescription");
-  }
-  if (tabId === "sewingPatterns") {
-    return tShop("digitalPatterns.sewingDescription");
-  }
-
-  return tShop(`sections.${tabId}.description`);
-}
-
-function isPrimaryTabActive(primary: ShopPrimaryTabId, activeTab: ShopTabId) {
-  if (primary === "digitalPatterns") {
-    return isDigitalPatternSection(activeTab);
-  }
-  return activeTab === primary;
-}
-
-function primaryToShopTab(primary: ShopPrimaryTabId, current: ShopTabId): ShopTabId {
-  if (primary === "digitalPatterns") {
-    return isDigitalPatternSection(current) ? current : "embroideryPatterns";
-  }
-  return primary;
+function categoryDescription(category: ShopCategory | undefined, locale: "nl" | "en") {
+  if (!category) return "";
+  return category.description[locale] || category.description.nl;
 }
 
 function primaryTabCount(
-  primary: ShopPrimaryTabId,
+  category: ShopCategory,
   allProducts: ShopCatalogProduct[],
+  categories: ShopCategory[],
 ): number {
-  if (primary === "madeToOrder") return MADE_TO_ORDER_IDS.length;
-  if (primary === "digitalPatterns") {
-    return DIGITAL_PATTERN_SECTIONS.reduce(
-      (sum, section) => sum + productsForTab(allProducts, section).length,
+  if (category.kind === "madeToOrder") return MADE_TO_ORDER_IDS.length;
+  if (category.kind === "digitalGroup") {
+    return digitalPatternSectionIds(categories).reduce(
+      (sum, section) => sum + productsForTab(allProducts, section, categories).length,
       0,
     );
   }
-  return productsForTab(allProducts, primary).length;
+  return productsForTab(allProducts, category.id, categories).length;
 }
 
 function useShopTab() {
+  const categories = useShopCategories();
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get(SHOP_TAB_PARAM);
-  const activeTab = resolveShopTab(tabParam);
+  const activeTab = resolveShopTab(tabParam, categories);
 
   const setActiveTab = (tabId: ShopTabId) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -225,6 +196,9 @@ function ShopPrimaryNav({
   onHome: () => void;
 }) {
   const tShop = useTranslations("shop");
+  const locale = useLocale();
+  const categories = useShopCategories();
+  const primary = categories.filter((category) => category.overview !== "none");
   const overviewActive = activeTab === null;
 
   return (
@@ -245,18 +219,20 @@ function ShopPrimaryNav({
       >
         {tShop("overview")}
       </button>
-      {SHOP_PRIMARY_TABS.map((tabId) => {
-        const isActive = activeTab ? isPrimaryTabActive(tabId, activeTab) : false;
-        const productCount = primaryTabCount(tabId, products);
+      {primary.map((category) => {
+        const isActive = activeTab ? isPrimaryTabActive(category.id, activeTab, categories) : false;
+        const productCount = primaryTabCount(category, products, categories);
 
         return (
           <button
-            key={tabId}
+            key={category.id}
             type="button"
             role="tab"
-            id={`shop-tab-${tabId}`}
+            id={`shop-tab-${category.id}`}
             aria-selected={isActive}
-            onClick={() => onSelect(primaryToShopTab(tabId, activeTab ?? "embroideryPatterns"))}
+            onClick={() =>
+              onSelect(primaryToShopTab(category.id, activeTab ?? firstDigitalSectionId(categories), categories))
+            }
             className={cn(
               "shrink-0 rounded-full px-3.5 py-2 font-body text-xs font-semibold transition-all duration-300 sm:px-5 sm:py-2.5 sm:text-sm",
               isActive
@@ -264,7 +240,7 @@ function ShopPrimaryNav({
                 : "bg-white text-brand-black/70 ring-1 ring-brand-pink-light hover:bg-brand-pink-light hover:text-brand-black",
             )}
           >
-            <span>{getPrimaryTabLabel(tabId, tShop)}</span>
+            <span>{categoryEyebrow(category, locale)}</span>
             <span
               className={cn(
                 "ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs",
@@ -285,34 +261,23 @@ function ShopPrimaryNav({
 function getEmptyCategoryMessage(
   tabId: ShopTabId,
   tShop: ReturnType<typeof useTranslations>,
+  categories: ShopCategory[],
+  locale: "nl" | "en",
 ) {
-  if (tabId === "embroideryPatterns") {
-    return tShop("digitalPatterns.embroideryEmpty");
-  }
-  if (tabId === "sewingPatterns") {
-    return tShop("digitalPatterns.sewingEmpty");
-  }
-  if (tabId === "madeToOrder") {
-    return tShop("emptyCategory");
-  }
-  const sectionNote = tShop.raw(`sections.${tabId}.emptyNote`);
-  if (typeof sectionNote === "string" && sectionNote.length > 0) {
-    return sectionNote;
-  }
-
+  const category = categories.find((item) => item.id === tabId);
+  const note = category?.emptyNote?.[locale] || category?.emptyNote?.nl;
+  if (note) return note;
   return tShop("emptyCategory");
 }
 
-function DigitalPatternIntro({ tabId }: { tabId: "embroideryPatterns" | "sewingPatterns" }) {
+function DigitalPatternIntro({ tabId }: { tabId: string }) {
   const tShop = useTranslations("shop");
-  const title =
-    tabId === "embroideryPatterns"
-      ? tShop("digitalPatterns.embroideryTitle")
-      : tShop("digitalPatterns.sewingTitle");
-  const description =
-    tabId === "embroideryPatterns"
-      ? tShop("digitalPatterns.embroideryDescription")
-      : tShop("digitalPatterns.sewingDescription");
+  const locale = useLocale();
+  const category = useShopCategories().find((item) => item.id === tabId);
+  const title = category ? category.title[locale] || category.title.nl : tShop("digitalPatterns.embroideryTitle");
+  const description = category
+    ? category.description[locale] || category.description.nl
+    : tShop("digitalPatterns.embroideryDescription");
 
   return (
     <div className="mx-auto mb-8 max-w-2xl rounded-3xl bg-white px-6 py-8 text-center shadow-sm ring-1 ring-brand-pink-light md:mb-10 md:px-10">
@@ -348,9 +313,12 @@ function ProductGrid({ products }: { products: ShopCatalogProduct[] }) {
 export function ShopCatalog() {
   const t = useTranslations("shopPage");
   const tShop = useTranslations("shop");
+  const locale = useLocale();
+  const categories = useShopCategories();
   const { showShopBanner, shopBanner, percentOff } = useSale();
   const { activeTab, setActiveTab, goHome } = useShopTab();
   const allProducts = useShopProducts();
+  const digitalIds = digitalPatternSectionIds(categories);
 
   const saleBanner = showShopBanner ? (
     <div className="mb-8 rounded-2xl bg-brand-pink-accent px-5 py-4 text-center text-white">
@@ -361,8 +329,13 @@ export function ShopCatalog() {
     </div>
   ) : null;
 
-  const products = activeTab ? productsForTab(allProducts, activeTab) : [];
-  const description = activeTab ? getTabDescription(activeTab, tShop) : "";
+  const products = activeTab ? productsForTab(allProducts, activeTab, categories) : [];
+  const description = activeTab
+    ? categoryDescription(
+        categories.find((item) => item.id === activeTab),
+        locale,
+      )
+    : "";
 
   return (
     <section className="relative bg-brand-offwhite pb-10 pt-36 md:pb-12 md:pt-40">
@@ -383,7 +356,7 @@ export function ShopCatalog() {
 
         {saleBanner}
 
-        {activeTab && isDigitalPatternSection(activeTab) ? (
+        {activeTab && isDigitalPatternSection(activeTab, categories) ? (
           <div className="mb-8 md:mb-10">
             <p className="mb-3 text-center font-body text-xs font-semibold uppercase tracking-[0.2em] text-brand-pink-accent">
               {tShop("digitalPatterns.chooseKind")}
@@ -393,13 +366,13 @@ export function ShopCatalog() {
               aria-label={tShop("digitalPatterns.chooseKind")}
               className="mx-auto flex max-w-lg overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-brand-pink-light"
             >
-              {DIGITAL_PATTERN_SECTIONS.map((tabId: DigitalPatternSectionId) => {
+              {digitalIds.map((tabId: DigitalPatternSectionId) => {
                 const isActive = activeTab === tabId;
-                const productCount = productsForTab(allProducts, tabId).length;
-                const label =
-                  tabId === "embroideryPatterns"
-                    ? tShop("digitalPatterns.embroideryTab")
-                    : tShop("digitalPatterns.sewingTab");
+                const productCount = productsForTab(allProducts, tabId, categories).length;
+                const digitalCategory = categories.find((item) => item.id === tabId);
+                const label = digitalCategory
+                  ? categoryEyebrow(digitalCategory, locale)
+                  : tabId;
 
                 return (
                   <button
@@ -441,11 +414,13 @@ export function ShopCatalog() {
                 <ShopOverview
                   products={allProducts}
                   banner={null}
-                  onOpen={(tabId) => setActiveTab(primaryToShopTab(tabId, "embroideryPatterns"))}
+                  onOpen={(tabId) =>
+                    setActiveTab(primaryToShopTab(tabId, firstDigitalSectionId(categories), categories))
+                  }
                 />
               ) : (
                 <>
-                  {isDigitalPatternSection(activeTab) ? (
+                  {isDigitalPatternSection(activeTab, categories) ? (
                     <DigitalPatternIntro tabId={activeTab} />
                   ) : (
                     <p className="mx-auto mb-6 max-w-2xl text-center font-body text-sm leading-relaxed text-brand-black/70 md:mb-8">
@@ -463,11 +438,11 @@ export function ShopCatalog() {
                     <ProductGrid products={products} />
                   ) : (
                     <p className="text-center font-body text-base text-brand-black/60">
-                      {getEmptyCategoryMessage(activeTab, tShop)}
+                      {getEmptyCategoryMessage(activeTab, tShop, categories, locale)}
                     </p>
                   )}
 
-                  {isDigitalPatternSection(activeTab) ? null : (
+                  {isDigitalPatternSection(activeTab, categories) ? null : (
                     <p className="mx-auto mt-10 max-w-xl text-center font-body text-sm leading-relaxed text-brand-black/60 md:mt-12">
                       {t("trust.description")}
                     </p>

@@ -1,27 +1,33 @@
 import { useEffect, useState } from "react";
 import type { PortfolioAspect, PortfolioItem } from "@/lib/portfolio";
-import type { PageImages, ShopOverviewSlotId } from "@/lib/page-images";
+import type { PageImages } from "@/lib/page-images";
+import {
+  categoryLabel,
+  getProductCategories,
+  overviewCropAspect,
+  slugifyCategoryId,
+  type ShopCategory,
+  type ShopOverviewSize,
+} from "@/lib/shop-categories";
 import { PORTFOLIO_CATEGORIES, SERVICE_IDS } from "@/lib/constants";
 import type { StudioPageId } from "./pages";
 import { clampSalePercent, type SaleSettings } from "@/lib/sale";
+import { normalizeDiscountInput, type ShopDiscountCode } from "@/lib/discount-codes";
 import type { ShopCatalogProduct } from "@/lib/shop";
 import type { VacationSettings } from "@/lib/vacation";
 import { overlayLiveStock, useLiveStockMap } from "@/lib/live-stock";
-import { SHOP_SECTION_ORDER, getProductImages, getProductOptions, isDigitalPatternSection, withProductImages } from "@/lib/shop";
+import { getProductImages, getProductOptions, withProductImages } from "@/lib/shop";
 import { cn } from "@/lib/utils";
 import { AutoGrowField, BilingualPair } from "./fields";
 import { StudioImageField, StudioImageList } from "./media";
 import { OrderButtons, moveItem } from "./order";
 import { ShopProductOptionsEditor } from "./shop-options";
 
-const SECTION_LABELS: Record<string, string> = {
-  babyGifts: "Baby cadeaus",
-  keychains: "Keychains",
-  patches: "Patches",
-  pouches: "Tassen",
-  embroideryPatterns: "Borduurpatronen (PDF)",
-  sewingPatterns: "Naaitpatronen (PDF)",
-};
+function kindLabel(category: ShopCategory) {
+  if (category.kind === "madeToOrder") return "Op bestelling";
+  if (category.kind === "digitalGroup") return "PDF-groep";
+  return category.productType === "digital" ? "Digitaal" : "Fysiek";
+}
 
 export function PortfolioItemsEditor({
   items,
@@ -138,12 +144,167 @@ export function PortfolioItemsEditor({
   );
 }
 
+export function ShopCategoriesEditor({
+  categories,
+  products,
+  onChange,
+  onChangeCover,
+}: {
+  categories: ShopCategory[];
+  products: ShopCatalogProduct[];
+  onChange: (categories: ShopCategory[]) => void;
+  onChangeCover: (id: string, url: string | null) => void;
+}) {
+  const update = (index: number, patch: Partial<ShopCategory>) => {
+    onChange(categories.map((category, i) => (i === index ? { ...category, ...patch } : category)));
+  };
+
+  const add = () => {
+    const id = slugifyCategoryId("nieuwe-categorie", categories.map((category) => category.id));
+    onChange([
+      ...categories.filter((category) => category.kind !== "madeToOrder"),
+      {
+        id,
+        kind: "products",
+        productType: "physical",
+        overview: "standard",
+        eyebrow: { nl: "Nieuwe categorie", en: "New category" },
+        title: { nl: "Nieuwe categorie", en: "New category" },
+        description: { nl: "", en: "" },
+      },
+      ...categories.filter((category) => category.kind === "madeToOrder"),
+    ]);
+    onChangeCover(id, "");
+  };
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-lg text-brand-black">Categorieën</h2>
+          <p className="mt-1 font-body text-xs leading-relaxed text-brand-black/50">
+            Voeg een categorie toe voor een nieuwe tegel op het shop-overzicht. Digitale patronen en op
+            bestelling blijven vast.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={add}
+          className="shrink-0 rounded-full bg-brand-pink-accent px-3 py-1.5 font-body text-xs font-semibold text-white"
+        >
+          + Categorie
+        </button>
+      </div>
+      <div className="space-y-3">
+        {categories.map((category, index) => {
+          const used = products.some((product) => product.section === category.id);
+          const canDelete = !category.locked && !used && category.kind === "products";
+          return (
+            <article key={category.id} className="space-y-3 rounded-2xl border border-brand-pink-light bg-white p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="font-body text-xs font-semibold uppercase tracking-[0.14em] text-brand-black/45">
+                  {kindLabel(category)}
+                  {category.locked ? " · vast" : ""}
+                </p>
+                <div className="flex items-center gap-2">
+                  <OrderButtons
+                    index={index}
+                    total={categories.length}
+                    onMove={(direction) => onChange(moveItem(categories, index, direction))}
+                  />
+                  {canDelete ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onChange(categories.filter((_, i) => i !== index));
+                        onChangeCover(category.id, null);
+                      }}
+                      className="font-body text-xs text-brand-rose hover:underline"
+                    >
+                      Verwijder
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+              <BilingualPair
+                nl={category.title.nl}
+                en={category.title.en}
+                tone="title"
+                onChange={(locale, value) =>
+                  update(index, { title: { ...category.title, [locale]: value } })
+                }
+              />
+              <BilingualPair
+                nl={category.eyebrow.nl}
+                en={category.eyebrow.en}
+                tone="short"
+                onChange={(locale, value) =>
+                  update(index, { eyebrow: { ...category.eyebrow, [locale]: value } })
+                }
+              />
+              <BilingualPair
+                nl={category.description.nl}
+                en={category.description.en}
+                tone="body"
+                onChange={(locale, value) =>
+                  update(index, { description: { ...category.description, [locale]: value } })
+                }
+              />
+              {category.kind === "products" && !category.locked ? (
+                <div className="grid grid-cols-2 gap-2">
+                  <label className="block">
+                    <span className="mb-1 block font-body text-[11px] text-brand-black/45">Type</span>
+                    <select
+                      className="w-full rounded-xl border border-brand-pink-light px-2 py-2 font-body text-sm"
+                      value={category.productType ?? "physical"}
+                      onChange={(event) =>
+                        update(index, {
+                          productType: event.target.value as "physical" | "digital",
+                        })
+                      }
+                    >
+                      <option value="physical">Fysiek (NL)</option>
+                      <option value="digital">Digitaal</option>
+                    </select>
+                  </label>
+                  <label className="block">
+                    <span className="mb-1 block font-body text-[11px] text-brand-black/45">Overzicht</span>
+                    <select
+                      className="w-full rounded-xl border border-brand-pink-light px-2 py-2 font-body text-sm"
+                      value={category.overview}
+                      onChange={(event) =>
+                        update(index, { overview: event.target.value as ShopOverviewSize })
+                      }
+                    >
+                      <option value="featured">Grote kaart</option>
+                      <option value="standard">Normale kaart</option>
+                      <option value="wide">Brede kaart</option>
+                      <option value="none">Niet op overzicht</option>
+                    </select>
+                  </label>
+                </div>
+              ) : null}
+              {used && !category.locked ? (
+                <p className="font-body text-[11px] text-brand-black/40">
+                  Verwijderen kan pas als er geen producten meer in deze categorie staan.
+                </p>
+              ) : null}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export function ShopProductsEditor({
   products,
+  categories,
   onChange,
   onSelectProduct,
 }: {
   products: ShopCatalogProduct[];
+  categories: ShopCategory[];
   onChange: (products: ShopCatalogProduct[]) => void;
   onSelectProduct?: (id: string) => void;
 }) {
@@ -162,17 +323,28 @@ export function ShopProductsEditor({
     onChange(products.map((product, i) => (i === index ? { ...product, ...patch } : product)));
   };
 
+  const productCats = getProductCategories(categories);
+  const sectionLabel = (id: string) =>
+    categoryLabel(productCats.find((category) => category.id === id) ?? {
+      id,
+      kind: "products",
+      overview: "none",
+      eyebrow: { nl: id, en: id },
+      title: { nl: id, en: id },
+      description: { nl: "", en: "" },
+    }, "nl");
+
   const add = () => {
     const id = `product-${Date.now()}`;
     const section =
-      sectionFilter !== "all" &&
-      SHOP_SECTION_ORDER.includes(sectionFilter as ShopCatalogProduct["section"])
-        ? (sectionFilter as ShopCatalogProduct["section"])
-        : "babyGifts";
+      sectionFilter !== "all" && productCats.some((category) => category.id === sectionFilter)
+        ? sectionFilter
+        : productCats[0]?.id ?? "babyGifts";
+    const category = productCats.find((item) => item.id === section);
     onChange([
       {
         id,
-        type: isDigitalPatternSection(section) ? "digital" : "physical",
+        type: category?.productType === "digital" ? "digital" : "physical",
         section,
         image: "",
         priceCents: 2500,
@@ -203,7 +375,9 @@ export function ShopProductsEditor({
   });
   const selectedIndex = products.findIndex((product) => product.id === selectedId);
   const selected = selectedIndex >= 0 ? products[selectedIndex] : undefined;
-  const groups = SHOP_SECTION_ORDER.filter((section) =>
+  const known = productCats.map((category) => category.id);
+  const extra = [...new Set(visible.map((product) => product.section).filter((id) => !known.includes(id)))];
+  const groups = [...known, ...extra].filter((section) =>
     visible.some((product) => product.section === section),
   );
 
@@ -240,9 +414,9 @@ export function ShopProductsEditor({
           onChange={(event) => setSectionFilter(event.target.value)}
         >
           <option value="all">Alle categorieën</option>
-          {SHOP_SECTION_ORDER.map((section) => (
-            <option key={section} value={section}>
-              {SECTION_LABELS[section]}
+          {productCats.map((category) => (
+            <option key={category.id} value={category.id}>
+              {sectionLabel(category.id)}
             </option>
           ))}
         </select>
@@ -256,7 +430,7 @@ export function ShopProductsEditor({
           groups.map((section) => (
             <div key={section} className="border-b border-brand-pink-light last:border-b-0">
               <p className="bg-brand-pink-light/50 px-3 py-1.5 font-body text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-black/50">
-                {SECTION_LABELS[section]}
+                {sectionLabel(section)}
               </p>
               <ul>
                 {visible
@@ -313,18 +487,17 @@ export function ShopProductsEditor({
             <select
               className="rounded-xl border border-brand-pink-light px-2 py-2 font-body text-sm"
               value={selected.section}
-              onChange={(event) =>
+              onChange={(event) => {
+                const next = productCats.find((item) => item.id === event.target.value);
                 update(selectedIndex, {
-                  section: event.target.value as ShopCatalogProduct["section"],
-                  type: isDigitalPatternSection(event.target.value)
-                    ? "digital"
-                    : selected.type,
-                })
-              }
+                  section: event.target.value,
+                  type: next?.productType === "digital" ? "digital" : selected.type,
+                });
+              }}
             >
-              {SHOP_SECTION_ORDER.map((section) => (
-                <option key={section} value={section}>
-                  {SECTION_LABELS[section]}
+              {productCats.map((category) => (
+                <option key={category.id} value={category.id}>
+                  {sectionLabel(category.id)}
                 </option>
               ))}
             </select>
@@ -692,6 +865,114 @@ export function SaleSettingsEditor({
   );
 }
 
+export function DiscountCodesEditor({
+  codes,
+  onChange,
+}: {
+  codes: ShopDiscountCode[];
+  onChange: (codes: ShopDiscountCode[]) => void;
+}) {
+  const update = (index: number, patch: Partial<ShopDiscountCode>) => {
+    onChange(codes.map((code, i) => (i === index ? { ...code, ...patch } : code)));
+  };
+
+  const add = () => {
+    onChange([
+      {
+        id: `code-${Date.now()}`,
+        code: "",
+        enabled: true,
+        percentOff: 10,
+        endsOn: "",
+      },
+      ...codes,
+    ]);
+  };
+
+  return (
+    <div className="space-y-3 rounded-2xl border border-brand-pink-light bg-white p-4">
+      <div className="flex items-center justify-between gap-3">
+        <div>
+          <h2 className="font-heading text-lg text-brand-black">Kortingscodes</h2>
+          <p className="mt-1 font-body text-xs leading-relaxed text-brand-black/55">
+            Klanten vullen de code in bij de winkelwagen. De korting gaat bovenop de gewone prijs
+            (inclusief sale) en geldt ook bij Stripe.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={add}
+          className="shrink-0 rounded-full bg-brand-pink-accent px-3 py-1.5 font-body text-xs font-semibold text-white"
+        >
+          + Code
+        </button>
+      </div>
+      {codes.length === 0 ? (
+        <p className="font-body text-sm text-brand-black/50">Nog geen codes. Voeg er een toe.</p>
+      ) : (
+        <ul className="space-y-3">
+          {codes.map((code, index) => (
+            <li key={code.id} className="space-y-2 rounded-2xl border border-brand-pink-light p-3">
+              <div className="grid grid-cols-[minmax(0,1fr)_5.5rem_auto] gap-2">
+                <label className="block min-w-0">
+                  <span className="mb-1 block font-body text-[11px] text-brand-black/45">Code</span>
+                  <input
+                    value={code.code}
+                    onChange={(event) =>
+                      update(index, { code: normalizeDiscountInput(event.target.value) })
+                    }
+                    placeholder="RAW10"
+                    className="w-full rounded-xl border border-brand-pink-light px-3 py-2 font-body text-sm uppercase tracking-wide text-brand-black outline-none focus:border-brand-pink"
+                  />
+                </label>
+                <label className="block">
+                  <span className="mb-1 block font-body text-[11px] text-brand-black/45">%</span>
+                  <input
+                    type="number"
+                    min={1}
+                    max={90}
+                    value={code.percentOff}
+                    onChange={(event) =>
+                      update(index, { percentOff: clampSalePercent(Number(event.target.value)) })
+                    }
+                    className="w-full rounded-xl border border-brand-pink-light px-2 py-2 font-body text-sm text-brand-black outline-none focus:border-brand-pink"
+                  />
+                </label>
+                <button
+                  type="button"
+                  onClick={() => onChange(codes.filter((_, i) => i !== index))}
+                  className="self-end pb-2 font-body text-xs text-brand-rose hover:underline"
+                >
+                  Weg
+                </button>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <label className="flex items-center gap-2 font-body text-sm">
+                  <input
+                    type="checkbox"
+                    checked={code.enabled}
+                    onChange={(event) => update(index, { enabled: event.target.checked })}
+                  />
+                  Aan
+                </label>
+                <label className="flex min-w-0 items-center gap-2 font-body text-sm">
+                  <span className="text-brand-black/50">Tot</span>
+                  <input
+                    type="date"
+                    value={code.endsOn}
+                    onChange={(event) => update(index, { endsOn: event.target.value })}
+                    className="rounded-xl border border-brand-pink-light px-2 py-1.5 font-body text-sm"
+                  />
+                </label>
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 export function VacationSettingsEditor({
   settings,
   onChange,
@@ -745,65 +1026,16 @@ const SERVICE_PHOTO_LABELS: Record<(typeof SERVICE_IDS)[number], string> = {
   fashion: "Fashion",
 };
 
-const SHOP_OVERVIEW_EDITOR_SLOTS: {
-  id: ShopOverviewSlotId;
-  label: string;
-  hint: string;
-  aspect: string;
-  span: boolean;
-}[] = [
-  {
-    id: "babyGifts",
-    label: "Baby cadeaus",
-    hint: "Grote kaart, 16:10.",
-    aspect: "16/10",
-    span: false,
-  },
-  {
-    id: "digitalPatterns",
-    label: "Digitale patronen",
-    hint: "Grote kaart, 16:10.",
-    aspect: "16/10",
-    span: false,
-  },
-  {
-    id: "keychains",
-    label: "Sleutelhangers",
-    hint: "Liggend 4:3.",
-    aspect: "4/3",
-    span: false,
-  },
-  {
-    id: "pouches",
-    label: "Tasjes",
-    hint: "Liggend 4:3.",
-    aspect: "4/3",
-    span: false,
-  },
-  {
-    id: "patches",
-    label: "Patches",
-    hint: "Liggend 4:3.",
-    aspect: "4/3",
-    span: false,
-  },
-  {
-    id: "madeToOrder",
-    label: "Op bestelling",
-    hint: "Brede kaart 21:8. Los van de dienstenfoto, zodat de uitsnede hier klopt.",
-    aspect: "21/8",
-    span: true,
-  },
-];
-
 export function PageImagesEditor({
   pageId,
   images,
   onChange,
+  shopCategories = [],
 }: {
   pageId: StudioPageId;
   images: PageImages;
   onChange: (images: PageImages) => void;
+  shopCategories?: ShopCategory[];
 }) {
   const slots =
     pageId === "home"
@@ -847,19 +1079,26 @@ export function PageImagesEditor({
                 value: images.shopHero,
                 set: (url: string) => onChange({ ...images, shopHero: url }),
               },
-              ...SHOP_OVERVIEW_EDITOR_SLOTS.map((slot) => ({
-                key: slot.id,
-                label: slot.label,
-                hint: slot.hint,
-                aspect: slot.aspect,
-                span: slot.span,
-                value: images.shopOverview[slot.id],
-                set: (url: string) =>
-                  onChange({
-                    ...images,
-                    shopOverview: { ...images.shopOverview, [slot.id]: url },
-                  }),
-              })),
+              ...shopCategories
+                .filter((category) => category.overview !== "none")
+                .map((category) => ({
+                  key: category.id,
+                  label: category.title.nl || category.id,
+                  hint:
+                    category.overview === "wide"
+                      ? "Brede kaart 21:8."
+                      : category.overview === "featured"
+                        ? "Grote kaart, 16:10."
+                        : "Liggend 4:3.",
+                  aspect: overviewCropAspect(category.overview),
+                  span: category.overview === "wide",
+                  value: images.shopOverview[category.id] ?? "",
+                  set: (url: string) =>
+                    onChange({
+                      ...images,
+                      shopOverview: { ...images.shopOverview, [category.id]: url },
+                    }),
+                })),
             ]
           : pageId === "services"
             ? SERVICE_IDS.map((id) => ({

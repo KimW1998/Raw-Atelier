@@ -29,6 +29,13 @@ export class StudioErrorBoundary extends Component<Props, State> {
             {"\n"}
             {this.state.error.stack}
           </pre>
+          <button
+            type="button"
+            className="mt-4 rounded-full bg-brand-pink-accent px-4 py-2 font-body text-sm font-semibold text-white"
+            onClick={() => this.setState({ error: null })}
+          >
+            Opnieuw
+          </button>
         </div>
       );
     }

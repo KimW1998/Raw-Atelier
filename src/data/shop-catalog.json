@@ -1,6 +1,153 @@
 {
   "products": [
     {
+      "id": "product-1793866194859",
+      "type": "physical",
+      "section": "keychains",
+      "image": "/images/uploads/shop/21-1793866369109.jpg",
+      "priceCents": 1800,
+      "priceLabel": "€ 18,00",
+      "personalization": true,
+      "digitalFile": "",
+      "name": {
+        "nl": "Regenbooghart sleutelhanger, gepersonaliseerd",
+        "en": "Rainbow heart keychain, personalised"
+      },
+      "description": {
+        "nl": "Een vrolijk hart met regenboog en glittervlak, met jouw naam erop. Geborduurd in ons atelier.\n\nOngeveer 7 tot 9 cm breed, inclusief zilverkleurige sleutelring en ketting. Na je bestelling stem ik de naam en draadkleur met je af. Maaktijd: ongeveer 5 tot 10 werkdagen. Verzending binnen Nederland.",
+        "en": "A cheerful heart with a rainbow and glitter panel, finished with your name. Embroidered in the studio, with a sturdy satin-stitch edge.\n\nAbout 7 to 9 cm wide, including a silver-tone key ring and chain. After you order, I will confirm the name and thread colour with you. Production takes about 5-10 business days. Shipping within the Netherlands."
+      },
+      "options": [
+        {
+          "id": "name",
+          "type": "name",
+          "required": true,
+          "label": {
+            "nl": "Naam",
+            "en": "Name"
+          }
+        },
+        {
+          "id": "note",
+          "type": "note",
+          "required": false,
+          "label": {
+            "nl": "Extra notitie",
+            "en": "Extra note"
+          }
+        }
+      ],
+      "images": [
+        "/images/uploads/shop/22-1793866369351.jpg"
+      ],
+      "stock": 10
+    },
+    {
+      "id": "product-1793866194318",
+      "type": "physical",
+      "section": "keychains",
+      "image": "/images/uploads/shop/26-1793866371639.jpg",
+      "priceCents": 2500,
+      "priceLabel": "€ 25,00",
+      "personalization": true,
+      "digitalFile": "",
+      "name": {
+        "nl": "Dino sleutelhanger, gepersonaliseerd",
+        "en": "Dino keychain, personalised"
+      },
+      "description": {
+        "nl": "Een lieve dino met naam, geborduurd in het atelier. \n\nOngeveer 8 tot 10 cm breed, inclusief zilverkleurige sleutelring, ketting en karabijnhaak. Na je bestelling stem ik de naam en kleuren met je af. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A friendly dino with a name, stitched in the studio. \n\nAbout 8 to 10 cm wide, including a silver-tone key ring, chain and lobster clasp. After you order, I confirm the name and colours with you. Production takes about 5 to 10 business days."
+      },
+      "options": [
+        {
+          "id": "name",
+          "type": "name",
+          "required": true,
+          "label": {
+            "nl": "Naam",
+            "en": "Name"
+          }
+        },
+        {
+          "id": "note",
+          "type": "note",
+          "required": false,
+          "label": {
+            "nl": "Extra notitie",
+            "en": "Extra note"
+          }
+        }
+      ],
+      "images": [
+        "/images/uploads/shop/25-1793866370545.jpg"
+      ],
+      "stock": 10
+    },
+    {
+      "id": "product-1793866192110",
+      "type": "physical",
+      "section": "keychains",
+      "image": "/images/uploads/shop/24-1793866369473.jpg",
+      "priceCents": 1650,
+      "priceLabel": "€ 16,50",
+      "personalization": true,
+      "digitalFile": "",
+      "name": {
+        "nl": "New Chapter huisje sleutelhanger, gepersonaliseerd",
+        "en": "New Chapter house keychain, personalised"
+      },
+      "description": {
+        "nl": "Een klein huisje voor een nieuw begin. Geborduurd met de tekst A New Chapter, en datum naar keuze. Leuk als cadeau bij een verhuizing, een huwelijk of een andere mijlpaal.\n\nOngeveer 5 tot 6 cm hoog, inclusief zilverkleurige sleutelring. Na je bestelling stem ik de datum, kleuren en eventuele extra tekst met je af. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A little house for a new beginning. Stitched with the text A New Chapter and a date of your choice. A lovely gift for a move, a wedding, or another milestone.\n\nAbout 5 to 6 cm high, including a silver-tone key ring. After you order, I will confirm the date, colours, and any extra text with you. Production takes about 5 to 10 business days. "
+      },
+      "options": [
+        {
+          "id": "name",
+          "type": "name",
+          "required": true,
+          "label": {
+            "nl": "Datum",
+            "en": "Date"
+          }
+        },
+        {
+          "id": "note",
+          "type": "note",
+          "required": false,
+          "label": {
+            "nl": "Extra notitie",
+            "en": "Extra note"
+          }
+        }
+      ],
+      "images": [
+        "/images/uploads/shop/23-1793866369417.jpg"
+      ],
+      "stock": 10
+    },
+    {
+      "id": "product-1793864902215",
+      "type": "physical",
+      "section": "nieuwe-categorie",
+      "image": "/images/uploads/shop/heart-envelope-earrings-1793864942403.jpg",
+      "priceCents": 1200,
+      "priceLabel": "€ 12",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Geborduurde oorbellen",
+        "en": "Embroidered earrings"
+      },
+      "description": {
+        "nl": "Een klein liefdesbriefje aan je oor. Handgeborduurde enveloppe-oorbellen in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A tiny love letter for your ear. Handmade freestanding-lace envelope earrings.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "images": [],
+      "stock": 10
+    },
+    {
       "id": "apple-keychain",
       "type": "physical",
       "section": "keychains",
@@ -10,9 +157,9 @@
         "/images/shop/keychain/keychain-3.jpg",
         "/images/shop/keychain/keychain-4.jpg"
       ],
-      "priceCents": 1495,
-      "priceLabel": "€ 14,95",
-      "personalization": false,
+      "priceCents": 1677,
+      "priceLabel": "€ 16,50",
+      "personalization": true,
       "digitalFile": "",
       "name": {
         "nl": "Geborduurde appel-keychain – handgemaakt",
@@ -69,38 +216,9 @@
             "nl": "Extra wensen",
             "en": "Extra wishes"
           }
-        },
-        {
-          "id": "bundle",
-          "type": "bundle",
-          "required": false,
-          "label": {
-            "nl": "Bundel",
-            "en": "Bundle"
-          },
-          "choices": [
-            {
-              "id": "bundel-4",
-              "label": {
-                "nl": "4 stuks",
-                "en": "4 pieces"
-              },
-              "quantity": 4,
-              "priceCents": 5380
-            },
-            {
-              "id": "bundel-6",
-              "label": {
-                "nl": "6 stuks",
-                "en": "6 pieces"
-              },
-              "quantity": 6,
-              "priceCents": 8075
-            }
-          ]
         }
       ],
-      "stock": 0
+      "stock": 10
     },
     {
       "id": "quilted-toiletry-bag",
@@ -418,7 +536,7 @@
           }
         }
       ],
-      "stock": 0
+      "stock": 5
     },
     {
       "id": "fabric-balloon",
@@ -463,7 +581,7 @@
           }
         }
       ],
-      "stock": 0
+      "stock": 5
     },
     {
       "id": "fabric-name-banner",
@@ -562,7 +680,7 @@
           }
         }
       ],
-      "stock": 0
+      "stock": 7
     },
     {
       "id": "apple-bag-tag-pattern",

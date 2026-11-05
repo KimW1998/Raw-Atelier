@@ -19,7 +19,9 @@ import { BilingualField, BilingualListField, FieldGroup } from "./fields";
 import {
   PageImagesEditor,
   PortfolioItemsEditor,
+  DiscountCodesEditor,
   SaleSettingsEditor,
+  ShopCategoriesEditor,
   ShopProductsEditor,
   VacationSettingsEditor,
 } from "./extras";
@@ -161,6 +163,13 @@ export function StudioApp() {
       });
     }
 
+    if (JSON.stringify(draft.shopCategories) !== JSON.stringify(original.shopCategories)) {
+      files.push({
+        path: "src/data/shop-categories.json",
+        content: `${JSON.stringify({ categories: draft.shopCategories }, null, 2)}\n`,
+      });
+    }
+
     if (JSON.stringify(draft.pageImages) !== JSON.stringify(original.pageImages)) {
       files.push({
         path: "src/data/page-images.json",
@@ -179,6 +188,13 @@ export function StudioApp() {
       files.push({
         path: "src/data/sale.json",
         content: `${JSON.stringify(draft.sale, null, 2)}\n`,
+      });
+    }
+
+    if (JSON.stringify(draft.discountCodes) !== JSON.stringify(original.discountCodes)) {
+      files.push({
+        path: "src/data/discount-codes.json",
+        content: `${JSON.stringify({ codes: draft.discountCodes }, null, 2)}\n`,
       });
     }
 
@@ -279,6 +295,7 @@ export function StudioApp() {
                 <PageImagesEditor
                   pageId={page.id}
                   images={draft.pageImages}
+                  shopCategories={draft.shopCategories}
                   onChange={(pageImages) => {
                     setDraft((current) => ({ ...current, pageImages }));
                     setStatus("idle");
@@ -303,8 +320,36 @@ export function StudioApp() {
                       setStatus("idle");
                     }}
                   />
+                  <DiscountCodesEditor
+                    codes={draft.discountCodes}
+                    onChange={(discountCodes) => {
+                      setDraft((current) => ({ ...current, discountCodes }));
+                      setStatus("idle");
+                    }}
+                  />
+                  <ShopCategoriesEditor
+                    categories={draft.shopCategories}
+                    products={draft.shopProducts}
+                    onChange={(shopCategories) => {
+                      setDraft((current) => ({ ...current, shopCategories }));
+                      setStatus("idle");
+                    }}
+                    onChangeCover={(id, url) => {
+                      setDraft((current) => {
+                        const shopOverview = { ...current.pageImages.shopOverview };
+                        if (url === null) delete shopOverview[id];
+                        else shopOverview[id] = url;
+                        return {
+                          ...current,
+                          pageImages: { ...current.pageImages, shopOverview },
+                        };
+                      });
+                      setStatus("idle");
+                    }}
+                  />
                   <ShopProductsEditor
                     products={draft.shopProducts}
+                    categories={draft.shopCategories}
                     onChange={(shopProducts) => {
                       setDraft((current) => ({ ...current, shopProducts }));
                       setStatus("idle");
@@ -332,6 +377,7 @@ export function StudioApp() {
                   messages={previewMessages}
                   portfolioItems={draft.portfolioItems}
                   shopProducts={draft.shopProducts}
+                  shopCategories={draft.shopCategories}
                   pageImages={draft.pageImages}
                   vacation={draft.vacation}
                   sale={draft.sale}

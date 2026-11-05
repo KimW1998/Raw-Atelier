@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useLocale, useTranslations } from "@/i18n/context";
 import { getCartProducts, useCart, type CartItem } from "@/lib/cart";
+import { useAppliedDiscountCode } from "@/components/shop/DiscountCodeField";
 import { cartHasPhysical } from "@/lib/shop";
 import { isPhysicalCheckoutPaused } from "@/lib/vacation";
 
@@ -14,6 +15,7 @@ export function useCheckout() {
   const { pathname } = useLocation();
   const t = useTranslations("shop");
   const { items } = useCart();
+  const { applied } = useAppliedDiscountCode();
   const [status, setStatus] = useState<"idle" | "loading" | "error">("idle");
   const [error, setError] = useState("");
 
@@ -60,6 +62,7 @@ export function useCheckout() {
             selections: item.selections,
           })),
           locale,
+          discountCode: applied || undefined,
         }),
       });
       const data = (await response.json()) as { url?: string; error?: string };

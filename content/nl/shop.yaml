@@ -90,6 +90,12 @@ shop:
     decrease: Minder
     remove: Verwijderen
     clear: Winkelwagen legen
+    discountCode: Kortingscode
+    discountPlaceholder: Code
+    discountApply: Toepassen
+    discountRemove: Weghalen
+    discountInvalid: Deze code is ongeldig of verlopen.
+    discount: Korting
   result:
     confirmationEyebrow: Bestelling bevestigd
     successTitle: Bedankt voor je bestelling

@@ -2,16 +2,7 @@ import stored from "@/data/page-images.json";
 import { SERVICE_IDS, SERVICES_DATA, type ServiceId } from "@/lib/constants";
 import { useStudioPreview } from "@/lib/studio-preview";
 
-export const SHOP_OVERVIEW_SLOTS = [
-  "babyGifts",
-  "digitalPatterns",
-  "keychains",
-  "pouches",
-  "patches",
-  "madeToOrder",
-] as const;
-
-export type ShopOverviewSlotId = (typeof SHOP_OVERVIEW_SLOTS)[number];
+export type ShopOverviewSlotId = string;
 
 export interface PageImages {
   homeHero: string;
@@ -75,12 +66,14 @@ export function normalizePageImages(value: unknown): PageImages {
     services: Object.fromEntries(
       SERVICE_IDS.map((id) => [id, asString(servicesRaw[id], FALLBACK_SERVICES[id])]),
     ) as Record<ServiceId, string>,
-    shopOverview: Object.fromEntries(
-      SHOP_OVERVIEW_SLOTS.map((id) => [
-        id,
-        asString(overviewRaw[id], DEFAULT_PAGE_IMAGES.shopOverview[id]),
-      ]),
-    ) as Record<ShopOverviewSlotId, string>,
+    shopOverview: {
+      ...DEFAULT_PAGE_IMAGES.shopOverview,
+      ...Object.fromEntries(
+        Object.entries(overviewRaw).filter(
+          (entry): entry is [string, string] => typeof entry[1] === "string" && Boolean(entry[1].trim()),
+        ),
+      ),
+    },
   };
 }
 

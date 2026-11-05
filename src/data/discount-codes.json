@@ -1,0 +1,11 @@
+{
+  "codes": [
+    {
+      "id": "code-1793867340795",
+      "code": "TESTINGRAW",
+      "enabled": true,
+      "percentOff": 90,
+      "endsOn": "2026-11-06"
+    }
+  ]
+}
