@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 import { useTranslations } from "@/i18n/context";
+import { productImageFit } from "@/lib/shop";
 import { cn } from "@/lib/utils";
 
 export function ProductGallery({ images, alt }: { images: string[]; alt: string }) {
@@ -19,6 +20,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
           alt={alt}
           fill
           priority
+          fit={productImageFit(current)}
           sizes="(max-width: 768px) 100vw, 50vw"
         />
       </div>
@@ -41,7 +43,7 @@ export function ProductGallery({ images, alt }: { images: string[]; alt: string 
                     : "ring-brand-pink-light hover:ring-brand-pink",
                 )}
               >
-                <PremiumImage src={src} alt="" fill sizes="80px" />
+                <PremiumImage src={src} alt="" fill fit={productImageFit(src)} sizes="80px" />
               </button>
             </li>
           ))}

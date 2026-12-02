@@ -308,6 +308,13 @@ export function getProductImages(product: ShopCatalogProduct): string[] {
   return [...new Set([product.image, ...extras].filter(Boolean))];
 }
 
+/** Portrait studio shots stay fully visible in the square shop frames. */
+export function productImageFit(src: string): "cover" | "contain" {
+  return src.includes("/images/shop/earrings/") || src.includes("/images/shop/hair-bows/")
+    ? "contain"
+    : "cover";
+}
+
 export function withProductImages(
   product: ShopCatalogProduct,
   images: string[],

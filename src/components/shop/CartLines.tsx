@@ -12,6 +12,7 @@ import {
   formatEuro,
   getProductHref,
   getProductName,
+  productImageFit,
 } from "@/lib/shop";
 import { salePercentForProduct } from "@/lib/sale";
 import { cn } from "@/lib/utils";
@@ -58,6 +59,7 @@ export function CartLines({ size = "compact" }: { size?: "compact" | "page" }) {
                 src={product.image}
                 alt={getProductName(product, locale)}
                 fill
+                fit={productImageFit(product.image)}
                 sizes={isPage ? "128px" : "80px"}
               />
             </Link>

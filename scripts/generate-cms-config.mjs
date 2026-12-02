@@ -571,6 +571,8 @@ function buildConfig(backend) {
                       { label: "Keychains", value: "keychains" },
                       { label: "Patches", value: "patches" },
                       { label: "Tassen", value: "pouches" },
+                      { label: "Oorbellen", value: "nieuwe-categorie" },
+                      { label: "Haarstrikken", value: "hairBows" },
                       { label: "Borduurpatronen (PDF)", value: "embroideryPatterns" },
                       { label: "Naaitpatronen (PDF)", value: "sewingPatterns" },
                     ],

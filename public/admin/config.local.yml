@@ -153,6 +153,10 @@ collections:
                     value: patches
                   - label: Tassen
                     value: pouches
+                  - label: Oorbellen
+                    value: nieuwe-categorie
+                  - label: Haarstrikken
+                    value: hairBows
                   - label: Borduurpatronen (PDF)
                     value: embroideryPatterns
                   - label: Naaitpatronen (PDF)
@@ -173,7 +177,7 @@ collections:
                 required: false
                 collapsed: true
                 label_singular: optie
-                hint: Stof, hardware, naam, notitie, prijs per letter of bundelkorting (4/6 stuks).
+                hint: Stof, hardware, maat, naam, notitie, prijs per letter of bundelkorting (4/6 stuks).
                 fields:
                   - label: ID
                     name: id
@@ -186,6 +190,10 @@ collections:
                         value: fabric
                       - label: Hardware (kleurvakjes)
                         value: hardware
+                      - label: Maat (prijs per maat)
+                        value: size
+                      - label: Extra (plusprijs)
+                        value: addon
                       - label: Naamveld
                         value: name
                       - label: Extra notitie

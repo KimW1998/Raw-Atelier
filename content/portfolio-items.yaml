@@ -123,7 +123,7 @@ items:
     category: fashion
     aspect: tall
     featured: false
-    image: /images/portfolio/gifts-heart-envelope-earrings.jpg
+    image: /images/shop/earrings/hart-envelop/08-envelop-hart.jpg
     title:
       nl: Geborduurde envelopoorbellen
       en: Embroidered envelope earrings
@@ -131,7 +131,7 @@ items:
     category: fashion
     aspect: tall
     featured: false
-    image: /images/portfolio/gifts-pink-earrings.jpg
+    image: /images/shop/earrings/roze-kant/01-roze-kant-close.jpg
     title:
       nl: Roze kant-oorbellen
       en: Pink lace embroidery earrings
@@ -139,7 +139,7 @@ items:
     category: fashion
     aspect: tall
     featured: false
-    image: /images/portfolio/gifts-seashell-earrings.jpg
+    image: /images/shop/earrings/blauwe-schelp/07-schelp-blauw.jpg
     title:
       nl: Schelpoorbellen van kantborduurwerk
       en: Seashell free-standing lace earrings

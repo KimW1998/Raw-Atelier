@@ -11,6 +11,7 @@ interface ImagePlaceholderProps {
   width?: number;
   height?: number;
   sizes?: string;
+  fit?: "cover" | "contain";
 }
 
 function withCacheBust(url: string) {
@@ -26,6 +27,7 @@ export function PremiumImage({
   fill = false,
   width,
   height,
+  fit = "cover",
 }: ImagePlaceholderProps) {
   const [imageSrc, setImageSrc] = useState(src);
   const [stage, setStage] = useState<"primary" | "placeholder" | "default">("primary");
@@ -76,7 +78,8 @@ export function PremiumImage({
       <img
         {...imgProps}
         className={cn(
-          "absolute inset-0 h-full w-full object-cover",
+          "absolute inset-0 h-full w-full",
+          fit === "contain" ? "object-contain" : "object-cover",
           className
         )}
       />
@@ -88,7 +91,7 @@ export function PremiumImage({
       {...imgProps}
       width={width || 800}
       height={height || 600}
-      className={cn("object-cover", className)}
+      className={cn(fit === "contain" ? "object-contain" : "object-cover", className)}
     />
   );
 }

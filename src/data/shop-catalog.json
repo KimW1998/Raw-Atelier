@@ -130,21 +130,212 @@
       "id": "product-1793864902215",
       "type": "physical",
       "section": "nieuwe-categorie",
-      "image": "/images/uploads/shop/heart-envelope-earrings-1793864942403.jpg",
+      "image": "/images/shop/earrings/hart-envelop/08-envelop-hart.jpg",
+      "images": [
+        "/images/shop/earrings/hart-envelop/09-envelop-hart-close.jpg",
+        "/images/shop/earrings/hart-envelop/09-envelop-hart-draag.jpg"
+      ],
       "priceCents": 1200,
       "priceLabel": "€ 12",
       "personalization": false,
       "digitalFile": "",
       "name": {
-        "nl": "Geborduurde oorbellen",
-        "en": "Embroidered earrings"
+        "nl": "Hart-envelop oorbellen",
+        "en": "Heart envelope earrings"
       },
       "description": {
-        "nl": "Een klein liefdesbriefje aan je oor. Handgeborduurde enveloppe-oorbellen in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
-        "en": "A tiny love letter for your ear. Handmade freestanding-lace envelope earrings.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+        "nl": "Een klein liefdesbriefje aan je oor. Machinaal geborduurde enveloppe-oorbellen in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A tiny love letter for your ear. Machine-embroidered freestanding-lace envelope earrings.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
       },
       "options": [],
-      "images": [],
+      "stock": 10
+    },
+    {
+      "id": "pink-lace-earrings",
+      "type": "physical",
+      "section": "nieuwe-categorie",
+      "image": "/images/shop/earrings/roze-kant/01-roze-kant-close.jpg",
+      "images": [
+        "/images/shop/earrings/roze-kant/01-roze-kant-draag.jpg"
+      ],
+      "priceCents": 1200,
+      "priceLabel": "€ 12",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Roze kant oorbellen",
+        "en": "Pink lace earrings"
+      },
+      "description": {
+        "nl": "Een waaier van kant aan je oor. Machinaal geborduurde oorbellen in roze en wit, in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A fan of lace for your ear. Machine-embroidered earrings in pink and white, in freestanding lace.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "black-gothic-earrings",
+      "type": "physical",
+      "section": "nieuwe-categorie",
+      "image": "/images/shop/earrings/zwart-gotisch/03-zwart-gotisch.jpg",
+      "images": [
+        "/images/shop/earrings/zwart-gotisch/02-zwart-gotisch-close.jpg",
+        "/images/shop/earrings/zwart-gotisch/02-zwart-gotisch-draag.jpg"
+      ],
+      "priceCents": 1200,
+      "priceLabel": "€ 12",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Zwart-gotische oorbellen",
+        "en": "Black gothic earrings"
+      },
+      "description": {
+        "nl": "Een gotisch venster aan je oor. Machinaal geborduurde oorbellen in zwart kant, in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A gothic window for your ear. Machine-embroidered black lace earrings, in freestanding lace.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "red-rose-earrings",
+      "type": "physical",
+      "section": "nieuwe-categorie",
+      "image": "/images/shop/earrings/rode-roos/04-roos-rood.jpg",
+      "images": [
+        "/images/shop/earrings/rode-roos/05-roos-rood-close.jpg",
+        "/images/shop/earrings/rode-roos/05-roos-rood-draag.jpg"
+      ],
+      "priceCents": 1200,
+      "priceLabel": "€ 12",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Rode roos oorbellen",
+        "en": "Red rose earrings"
+      },
+      "description": {
+        "nl": "Een rode roos aan je oor. Machinaal geborduurde rozenoorbellen met groene blaadjes, in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A red rose for your ear. Machine-embroidered rose earrings with green leaves, in freestanding lace.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "blue-shell-earrings",
+      "type": "physical",
+      "section": "nieuwe-categorie",
+      "image": "/images/shop/earrings/blauwe-schelp/07-schelp-blauw.jpg",
+      "images": [
+        "/images/shop/earrings/blauwe-schelp/06-schelp-blauw-close.jpg",
+        "/images/shop/earrings/blauwe-schelp/06-schelp-blauw-draag.jpg"
+      ],
+      "priceCents": 1200,
+      "priceLabel": "€ 12",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Blauwe schelp oorbellen",
+        "en": "Blue shell earrings"
+      },
+      "description": {
+        "nl": "Een spiraal uit de zee aan je oor. Machinaal geborduurde oorbellen in licht- en donkerblauw, in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A spiral from the sea for your ear. Machine-embroidered earrings in light and deep blue, in freestanding lace.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "black-flower-earrings",
+      "type": "physical",
+      "section": "nieuwe-categorie",
+      "image": "/images/shop/earrings/zwarte-bloem/10-zwart-bloem.jpg",
+      "images": [
+        "/images/shop/earrings/zwarte-bloem/11-zwart-bloem-close.jpg",
+        "/images/shop/earrings/zwarte-bloem/11-zwart-bloem-draag.jpg"
+      ],
+      "priceCents": 1200,
+      "priceLabel": "€ 12",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Zwarte bloem oorbellen",
+        "en": "Black flower earrings"
+      },
+      "description": {
+        "nl": "Een bloemenrank aan je oor. Machinaal geborduurde oorbellen in zwart, met een wit bloemhart, in freestanding lace.\n\nLicht om te dragen. De oorbellen hangen aan haakjes van 925 sterling zilver: nikkelvrij en geschikt voor gevoelige oren. Elk paar maak ik in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A trail of flowers for your ear. Machine-embroidered black earrings with a white flower centre, in freestanding lace.\n\nLightweight and they hang on 925 sterling silver hooks that are nickel-free and suitable for sensitive ears. Each pair is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "blue-roses-hair-bow",
+      "type": "physical",
+      "section": "hairBows",
+      "image": "/images/shop/hair-bows/blauw-rozen/01-blauw-rozen-voorkant.jpg",
+      "images": [
+        "/images/shop/hair-bows/blauw-rozen/06-blauw-rozen-achterkant.jpg"
+      ],
+      "priceCents": 1500,
+      "priceLabel": "€ 15,00",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Haarstrik blauw met roze rozen",
+        "en": "Blue hair bow with pink roses"
+      },
+      "description": {
+        "nl": "Een strik vol rozen in je haar. Grote haarstrik van lichtblauwe stof met roze rozen en kleine bloemetjes.\n\nLicht in het haar. De strik zit op een goudkleurige metalen haarclip. Ik maak elk exemplaar in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A bow full of roses for your hair. A large hair bow in light blue fabric with pink roses and tiny flowers.\n\nLight in the hair. The bow sits on a gold-tone metal hair clip. Each one is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "pink-leopard-hair-bow",
+      "type": "physical",
+      "section": "hairBows",
+      "image": "/images/shop/hair-bows/roze-luipaard/02-roze-luipaard-voorkant.jpg",
+      "images": [
+        "/images/shop/hair-bows/roze-luipaard/05-roze-luipaard-achterkant.jpg"
+      ],
+      "priceCents": 1500,
+      "priceLabel": "€ 15,00",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Haarstrik roze luipaard",
+        "en": "Pink leopard hair bow"
+      },
+      "description": {
+        "nl": "Een speelse strik in je haar. Grote haarstrik van roze stof met een luipaardprint.\n\nLicht in het haar. De strik zit op een zilverkleurige metalen haarclip. Ik maak elk exemplaar in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A playful bow for your hair. A large hair bow in pink fabric with a leopard print.\n\nLight in the hair. The bow sits on a silver-tone metal hair clip. Each one is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "cream-linen-hair-bow",
+      "type": "physical",
+      "section": "hairBows",
+      "image": "/images/shop/hair-bows/creme-linnen/03-creme-voorkant.jpg",
+      "images": [
+        "/images/shop/hair-bows/creme-linnen/04-creme-achterkant.jpg"
+      ],
+      "priceCents": 1500,
+      "priceLabel": "€ 15,00",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Haarstrik crème linnen",
+        "en": "Cream linen hair bow"
+      },
+      "description": {
+        "nl": "Een rustige strik in je haar. Grote haarstrik van crème linnen.\n\nLicht in het haar. De strik zit op een zilverkleurige metalen haarclip. Ik maak elk exemplaar in het atelier. Maaktijd: ongeveer 5 tot 10 werkdagen. ",
+        "en": "A quiet bow for your hair. A large hair bow in cream linen.\n\nLight in the hair. The bow sits on a silver-tone metal hair clip. Each one is made in the studio. Production takes about 5 to 10 business days. "
+      },
+      "options": [],
       "stock": 10
     },
     {
