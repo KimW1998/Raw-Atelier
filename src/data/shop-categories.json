@@ -183,6 +183,24 @@
       }
     },
     {
+      "id": "embroideryHoops",
+      "kind": "products",
+      "productType": "physical",
+      "overview": "standard",
+      "eyebrow": {
+        "nl": "Borduurhoops",
+        "en": "Embroidery hoops"
+      },
+      "title": {
+        "nl": "Borduurhoops",
+        "en": "Embroidery hoops"
+      },
+      "description": {
+        "nl": "Machinaal geborduurde kersthoops in een houten of bamboe ring. Handgemaakt in het atelier, om neer te zetten of cadeau te doen.",
+        "en": "Machine-embroidered Christmas hoops in a wooden or bamboo ring. Handmade in the studio, to display or give as a gift."
+      }
+    },
+    {
       "id": "madeToOrder",
       "kind": "madeToOrder",
       "overview": "wide",

@@ -369,6 +369,140 @@
       "stock": 10
     },
     {
+      "id": "oval-christmas-hoop-letter",
+      "type": "physical",
+      "section": "embroideryHoops",
+      "image": "/images/shop/embroidery-hoops/01-hoop-w-kerstmuts.jpg",
+      "images": [],
+      "priceCents": 2400,
+      "priceLabel": "€ 24,00",
+      "personalization": true,
+      "digitalFile": "",
+      "name": {
+        "nl": "Ovale kersthoop met letter en kerstmuts",
+        "en": "Oval Christmas hoop with letter and Santa hat"
+      },
+      "description": {
+        "nl": "Een letter voor onder de kerstboom. Ovale borduurhoop op lichtblauwe ruit, met een rode letter en een kerstmutsje. Machinaal geborduurd en handgemaakt in het atelier.\n\nDe letter op de foto is een voorbeeld. Jouw letter borduur ik in dezelfde rode draad, met het mutsje, inbegrepen in de prijs. De hoop zit in een houten ring met sluiting. Maaktijd: ongeveer 5 tot 10 werkdagen.",
+        "en": "A letter for under the Christmas tree. An oval embroidery hoop on light blue gingham, with a red letter and a little Santa hat. Machine-embroidered and handmade in the studio.\n\nThe letter in the photo is an example. I embroider your letter in the same red thread, with the hat, included in the price. The hoop sits in a wooden ring with a clasp. Production takes about 5 to 10 business days."
+      },
+      "options": [
+        {
+          "id": "letter",
+          "type": "name",
+          "required": true,
+          "label": {
+            "nl": "Letter",
+            "en": "Letter"
+          }
+        }
+      ],
+      "stock": 10
+    },
+    {
+      "id": "oval-christmas-hoop-santa",
+      "type": "physical",
+      "section": "embroideryHoops",
+      "image": "/images/shop/embroidery-hoops/02-hoop-kerstman.jpg",
+      "images": [],
+      "priceCents": 2400,
+      "priceLabel": "€ 24,00",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Ovale kersthoop met kerstman",
+        "en": "Oval Christmas hoop with Santa"
+      },
+      "description": {
+        "nl": "Een vrolijke kerstman voor op de kast. Ovale borduurhoop op witte stof met kleine beige hartjes, met een rode kerstman en een hulsttakje. Machinaal geborduurd en handgemaakt in het atelier.\n\nDe hoop zit in een houten ring met sluiting. Maaktijd: ongeveer 5 tot 10 werkdagen.",
+        "en": "A cheerful Santa for the shelf. An oval embroidery hoop on white fabric with tiny beige hearts, stitched with a red Santa and a sprig of holly. Machine-embroidered and handmade in the studio.\n\nThe hoop sits in a wooden ring with a clasp. Production takes about 5 to 10 business days."
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "round-christmas-hoop-dachshund",
+      "type": "physical",
+      "section": "embroideryHoops",
+      "image": "/images/shop/embroidery-hoops/03-hoop-teckel-kerst.jpg",
+      "images": [],
+      "priceCents": 2400,
+      "priceLabel": "€ 24,00",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Ronde kersthoop met teckel",
+        "en": "Round Christmas hoop with dachshund"
+      },
+      "description": {
+        "nl": "Een teckel in kerstsfeer. Ronde borduurhoop op ecru stof, met een teckel, een rode kerstmuts en een zuurstok. Machinaal geborduurd en handgemaakt in het atelier.\n\nDe hoop zit in een houten ring met sluiting. Maaktijd: ongeveer 5 tot 10 werkdagen.",
+        "en": "A dachshund in a Christmas mood. A round embroidery hoop on ecru fabric, with a dachshund, a red Santa hat and a candy cane. Machine-embroidered and handmade in the studio.\n\nThe hoop sits in a wooden ring with a clasp. Production takes about 5 to 10 business days."
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "oval-christmas-hoop-bear",
+      "type": "physical",
+      "section": "embroideryHoops",
+      "image": "/images/shop/embroidery-hoops/04-hoop-beer-eerste-kerst.jpg",
+      "images": [],
+      "priceCents": 2400,
+      "priceLabel": "€ 24,00",
+      "personalization": false,
+      "digitalFile": "",
+      "name": {
+        "nl": "Ovale kersthoop met beer, Mijn eerste kerst",
+        "en": "Oval Christmas hoop with bear, My first Christmas"
+      },
+      "description": {
+        "nl": "Voor de allereerste kerst. Ovale borduurhoop op witte stof met kleine beige hartjes, met een teddybeer, een rode strik en de tekst Mijn Eerste kerst. Machinaal geborduurd en handgemaakt in het atelier.\n\nDe hoop zit in een houten ring met sluiting. Maaktijd: ongeveer 5 tot 10 werkdagen.",
+        "en": "For a very first Christmas. An oval embroidery hoop on white fabric with tiny beige hearts, with a teddy bear, a red bow and the words Mijn Eerste kerst. Machine-embroidered and handmade in the studio.\n\nThe hoop sits in a wooden ring with a clasp. Production takes about 5 to 10 business days."
+      },
+      "options": [],
+      "stock": 10
+    },
+    {
+      "id": "small-christmas-hoop-goose",
+      "type": "physical",
+      "section": "embroideryHoops",
+      "image": "/images/shop/embroidery-hoops/05-hoop-neo-gans-2026.jpg",
+      "images": [],
+      "priceCents": 1800,
+      "priceLabel": "€ 18,00",
+      "personalization": true,
+      "digitalFile": "",
+      "name": {
+        "nl": "Kleine kersthoop met gans, eerste kerst",
+        "en": "Small Christmas hoop with goose, first Christmas"
+      },
+      "description": {
+        "nl": "Een kleine eerste kerst, met naam en jaartal. Ronde bamboe borduurhoop met een gans, een lichtblauw strikje en een kerstboom. Erboven komt de naam, aan weerszijden het jaartal, en onderaan Eerste Kerst. Machinaal geborduurd en handgemaakt in het atelier.\n\nDe naam en het jaartal op de foto zijn een voorbeeld. Ik borduur jouw naam en jaartal in dezelfde opzet, inbegrepen in de prijs. Maaktijd: ongeveer 5 tot 10 werkdagen.",
+        "en": "A small first Christmas, with a name and a year. A round bamboo embroidery hoop with a goose, a light blue bow and a Christmas tree. The name sits above, the year on either side, and Eerste Kerst below. Machine-embroidered and handmade in the studio.\n\nThe name and year in the photo are an example. I embroider your name and year in the same layout, included in the price. Production takes about 5 to 10 business days."
+      },
+      "options": [
+        {
+          "id": "name",
+          "type": "name",
+          "required": true,
+          "label": {
+            "nl": "Naam",
+            "en": "Name"
+          }
+        },
+        {
+          "id": "year",
+          "type": "name",
+          "required": true,
+          "label": {
+            "nl": "Jaartal",
+            "en": "Year"
+          }
+        }
+      ],
+      "stock": 10
+    },
+    {
       "id": "apple-keychain",
       "type": "physical",
       "section": "keychains",

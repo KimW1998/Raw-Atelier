@@ -573,6 +573,7 @@ function buildConfig(backend) {
                       { label: "Tassen", value: "pouches" },
                       { label: "Oorbellen", value: "nieuwe-categorie" },
                       { label: "Haarstrikken", value: "hairBows" },
+                      { label: "Borduurhoops", value: "embroideryHoops" },
                       { label: "Borduurpatronen (PDF)", value: "embroideryPatterns" },
                       { label: "Naaitpatronen (PDF)", value: "sewingPatterns" },
                     ],
