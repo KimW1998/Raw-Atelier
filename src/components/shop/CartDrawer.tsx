@@ -14,7 +14,6 @@ import {
   cartLineSummary,
   cartLineUnitCents,
   getProductName,
-  productImageFit,
 } from "@/lib/shop";
 import { salePercentForProduct } from "@/lib/sale";
 import { useVacation } from "@/lib/vacation";
@@ -105,7 +104,6 @@ export function CartDrawer() {
                             src={product.image}
                             alt={getProductName(product, locale)}
                             fill
-                            fit={productImageFit(product.image)}
                             sizes="80px"
                           />
                         </div>

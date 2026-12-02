@@ -28,7 +28,6 @@ import {
   getProductBadge,
   getProductHref,
   getProductName,
-  productImageFit,
   isDigitalPatternSection,
   isSoldOut,
   lineStockUnits,
@@ -63,7 +62,6 @@ function ProductCard({ product }: { product: ShopCatalogProduct }) {
           src={product.image}
           alt={getProductName(product, locale)}
           fill
-          fit={productImageFit(product.image)}
           sizes="(max-width: 640px) 50vw, 25vw"
         />
         <span className="absolute left-2 top-2 rounded-full bg-white/90 px-2 py-0.5 font-body text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-black sm:left-4 sm:top-4 sm:px-3 sm:py-1 sm:text-xs">
