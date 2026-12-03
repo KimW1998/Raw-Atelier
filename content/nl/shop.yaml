@@ -47,7 +47,7 @@ shop:
     backToShop: Terug naar de shop
     related: Ook leuk
     shippingDigital: Digitaal PDF-patroon. Geen verzending. Na betaling stuur ik het bestand naar je e-mail, wereldwijd.
-    shippingPhysical: "Na de maaktijd: verzending 3–7 werkdagen binnen Nederland."
+    shippingPhysical: "Na de maaktijd: verzending 2–4 dagen binnen Nederland."
     personalization: Na je bestelling stem ik naam, stof en details met je af.
     fromPrice: vanaf {price}
     photos: Foto's
@@ -75,7 +75,7 @@ shop:
     eyebrow: Shop
     summary: Overzicht
     subtotal: Subtotaal
-    shippingNote: "Verzendkosten zie je bij het afrekenen. Na de maaktijd: 3–7 werkdagen binnen Nederland."
+    shippingNote: "Verzendkosten zie je bij het afrekenen. Na de maaktijd: 2–4 dagen binnen Nederland."
     digitalOnlyNote: Digitale patronen gaan per e-mail, zonder verzendkosten.
     continue: Verder winkelen
     viewFull: Winkelwagen

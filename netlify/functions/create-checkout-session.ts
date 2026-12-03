@@ -272,8 +272,8 @@ export default async (req: Request) => {
                   : "Shipping after production",
               fixed_amount: { amount: shippingCents, currency: "eur" },
               delivery_estimate: {
-                minimum: { unit: "business_day", value: 3 },
-                maximum: { unit: "business_day", value: 7 },
+                minimum: { unit: "day", value: 2 },
+                maximum: { unit: "day", value: 4 },
               },
             },
           },

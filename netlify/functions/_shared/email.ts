@@ -259,7 +259,7 @@ function formatCustomerEmail(options: {
         paid,
         options.personalization ? `Personalisatie: ${options.personalization}` : "",
         physical.length > 0
-          ? "Ik maak je stuk(ken) met zorg. Bij gepersonaliseerd werk neem ik contact op over stof, kleur en details. Verzending binnen Nederland, meestal binnen 3–7 werkdagen nadat het klaar is."
+          ? "Ik maak je stuk(ken) met zorg. Bij gepersonaliseerd werk neem ik contact op over stof, kleur en details. Verzending binnen Nederland, meestal binnen 2–4 dagen nadat het klaar is."
           : "",
         physical.length > 0 && options.address ? `Verzendadres:\n${options.address}` : "",
         digital.length > 0 ? `Je digitale producten:\n${downloadLines}` : "",
@@ -278,7 +278,7 @@ function formatCustomerEmail(options: {
         paid,
         options.personalization ? `Personalisation: ${options.personalization}` : "",
         physical.length > 0
-          ? "I make your piece(s) with care. For personalised work I will contact you about fabric, colour and details. Shipping within the Netherlands, usually 3–7 business days after it is ready."
+          ? "I make your piece(s) with care. For personalised work I will contact you about fabric, colour and details. Shipping within the Netherlands, usually 2–4 days after it is ready."
           : "",
         physical.length > 0 && options.address ? `Shipping address:\n${options.address}` : "",
         digital.length > 0 ? `Your digital products:\n${downloadLines}` : "",
@@ -309,8 +309,8 @@ function formatCustomerEmail(options: {
     physical.length > 0
       ? paragraph(
           isNl
-            ? "Ik maak je stuk(ken) met zorg. Bij gepersonaliseerd werk neem ik contact op over stof, kleur en details. Verzending binnen Nederland, meestal binnen 3–7 werkdagen nadat het klaar is."
-            : "I make your piece(s) with care. For personalised work I will contact you about fabric, colour and details. Shipping within the Netherlands, usually 3–7 business days after it is ready.",
+            ? "Ik maak je stuk(ken) met zorg. Bij gepersonaliseerd werk neem ik contact op over stof, kleur en details. Verzending binnen Nederland, meestal binnen 2–4 dagen nadat het klaar is."
+            : "I make your piece(s) with care. For personalised work I will contact you about fabric, colour and details. Shipping within the Netherlands, usually 2–4 days after it is ready.",
         )
       : "",
     physical.length > 0 && options.address
